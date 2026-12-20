@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { SafeMarkdown } from "./SafeMarkdown";
 import { X } from "@phosphor-icons/react";
@@ -21,6 +22,11 @@ const SUGGESTED_PROMPTS = [
 ];
 
 export function ShivSastraAssistant() {
+  const pathname = usePathname();
+  return pathname === "/" || pathname === "/resume" ? null : <AssistantPanel/>;
+}
+
+function AssistantPanel() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");

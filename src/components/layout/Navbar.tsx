@@ -7,8 +7,7 @@ import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import styles from "./masthead.module.css";
 
 const links = [
-  ["Work", "/projects"], ["Profile", "/profile"], ["Services", "/services"],
-  ["Store", "/store"], ["Lab", "/lab"], ["Résumé", "/resume"],
+  ["Work", "/#work"], ["Experience", "/#experience"], ["Skills", "/#skills"], ["Résumé", "/resume.pdf"],
 ];
 
 export function Navbar() {
@@ -43,10 +42,10 @@ export function Navbar() {
         {open?<X size={24}/>:<List size={24}/>}
       </button>
       <nav aria-label="Main" id="main-navigation" className={open?styles.expanded:undefined}>
-        {links.map(([name,url])=><Link key={url} href={url} onClick={()=>setOpen(false)}
-          aria-current={pathname===url || pathname.startsWith(url+"/")?"page":undefined}>{name}</Link>)}
+        {links.map(([name,url])=><a key={url} href={url} onClick={()=>setOpen(false)}
+          aria-current={pathname===url || pathname.startsWith(url+"/")?"page":undefined}>{name}</a>)}
       </nav>
-      <Link className={styles.contact} href="/contact" onClick={()=>setOpen(false)}>Let’s talk <ArrowUpRight size={17} weight="bold"/></Link>
+      <Link className={styles.contact} href="/#contact" onClick={()=>setOpen(false)}>Let’s talk <ArrowUpRight size={17} weight="bold"/></Link>
     </div>
   </header>;
 }
