@@ -1,32 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion";
 import { SITE_URL } from "@/lib/site";
 import { ShivSastraAssistant } from "@/components/ai/ShivSastraAssistant";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -98,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased`}
+      className="antialiased"
     >
       <body className="min-h-screen flex flex-col bg-[var(--color-canvas-primary)] text-[var(--color-ink-primary)] font-body">
         {/* Accessible Keyboard Skip Link */}
@@ -110,7 +92,7 @@ export default function RootLayout({
         </a>
         <MotionProvider>
           <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 w-full focus:outline-none pb-16 lg:pb-0">
+          <main id="main-content" tabIndex={-1} className="flex-1 w-full focus:outline-none">
             {children}
           </main>
           <Footer />
