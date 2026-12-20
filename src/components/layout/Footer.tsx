@@ -87,10 +87,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/projects/inbox"
+                  href="/products/inbox"
                   className="hover:text-[#F5F2ED] transition-colors inline-flex items-center gap-1.5"
                 >
-                  <span>JIOSI Inbox (SaaS)</span>
+                  <span>JIOSI Inbox (in development)</span>
                 </Link>
               </li>
               <li>

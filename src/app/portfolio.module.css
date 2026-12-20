@@ -45,8 +45,8 @@
 .project .label{margin:24px 0 10px;font-size:11px}
 .project p,.background p,.studio p{margin:16px 0 22px}
 .project small{font-size:11px;letter-spacing:.015em;text-transform:none;margin-top:auto;color:#645951}
-.links{width:100%;gap:26px;border-top:1px solid var(--rule);margin-top:16px;padding-top:6px}
-.links a{font-size:13px}
+.links{width:100%;flex-wrap:wrap;gap:0 16px;border-top:1px solid var(--rule);margin-top:16px;padding-top:6px}
+.links a{font-size:13px;white-space:nowrap}
 .background{display:grid;grid-template-columns: 1fr 1.2fr;gap:10%;padding:clamp(60px,7vw,110px) 0}
 .background .label{margin-bottom:20px}
 .background article{display:flex;gap:7%;border-top:1px solid var(--rule);padding:20px 0}
@@ -61,7 +61,7 @@
 @media(max-width:1000px){
 .page h1{font-size:clamp(75px,9.8vw,94px)}
 .page .primary,.page .outline{padding:0 18px;min-height:48px}
-.links{gap:14px}
+.links{gap:0 12px}
 .page p{font-size:15px}
 .social{gap:17px}
 }

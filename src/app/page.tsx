@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 };
 
 const showcase = [
+  { slug: "inbox", type: "In development", stack: "Spring Boot / React / PostgreSQL",
+    copy: "I’m building an email workspace at inbox.jiosi.online to help people prioritise threads, review summaries and draft replies.",
+    link: "/products/inbox" },
+  { slug: "yojna-setu", type: "Decision systems", stack: "Java / PostgreSQL / JavaScript",
+    copy: "A scheme finder that explains each match. The live demo lets you change a profile and see which rules pass across 82 sample schemes.",
+    demo: "https://yojna-setu-demo.onrender.com/", link: "/projects/yojna-setu" },
   { slug: "quickeats", type: "Full-stack development", stack: "Java / Spring Boot / React",
     copy: "An ordering app for 12 sample restaurants. The server recalculates prices and coupons before checkout, then streams order updates.",
     demo: "https://quickeats-sandy.vercel.app/", link: "/projects/quickeats" },
-  { slug: "yojna-setu", type: "Decision systems", stack: "Java / PostgreSQL / JavaScript",
-    copy: "A scheme finder that explains each match. Its offline demo lets you change a profile and see which rules pass across 82 sample schemes.",
-    demo: "https://yojna-setu-demo.onrender.com/", link: "/projects/yojna-setu" },
-  { slug: "inbox", type: "AI productivity", stack: "Spring Boot / React / PostgreSQL",
-    copy: "An email workspace for finding the next thread to answer. Summaries, reply suggestions and keyboard commands keep the inbox in view.",
-    demo: "https://inbox.jiosi.online/", link: "/products/inbox" },
 ];
 
 const experience = [
@@ -104,8 +104,9 @@ export default async function HomePage() {
               <p>{item.copy}</p>
               <small>{item.stack}</small>
               <div className={s.links}>
-                <a href={item.demo} target="_blank" rel="noopener noreferrer">{item.slug==="inbox"?"Visit site":"Live demo"} <ArrowUpRight/></a>
+                {item.demo && <a href={item.demo} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight/></a>}
                 <Link href={item.link}>{item.slug==="inbox"?"Product details":"Case study"} <ArrowUpRight/></Link>
+                {item.demo && project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight/></a>}
               </div>
             </article>;
           })}
