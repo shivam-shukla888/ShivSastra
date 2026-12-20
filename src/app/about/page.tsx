@@ -259,7 +259,7 @@ export default async function AboutPage() {
                           AI/ML Intern
                         </span>
                         <span className="font-mono text-xs text-[#565656]">
-                          Oct 2026 – Present
+                          Oct 2026 – Nov 2026
                         </span>
                       </div>
                       <p className="font-mono text-xs text-[#76323F] font-medium">

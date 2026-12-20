@@ -100,12 +100,11 @@ const VERIFIED_EXPERIENCE = [
   {
     role: "AI / ML Intern",
     company: "Nexvia Technologies",
-    period: "Oct 2026 – Present",
+    period: "Oct 2026 – Nov 2026",
     location: "Remote",
     highlights: [
-      "Engineering production-grade AI/ML workflows and autonomous agent tooling.",
-      "Collaborating on deterministic tool integration, latency optimization, and automated testing.",
-      "Adhering to strict input sanitization, data privacy, and zero-retention developer standards.",
+      "Worked on machine learning workflows and development tools.",
+      "Helped implement, test and document the team’s work.",
     ],
   },
   {

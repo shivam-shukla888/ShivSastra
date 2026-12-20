@@ -175,7 +175,7 @@ Availability: Available for Select Client Engagements
 Contact Page: [Contact](/contact)
 
 Verified Work Experience:
-- AI/ML Intern at Nexvia Technologies (Oct 2026 – Present, Remote): Production AI/ML workflows, agent tooling, collaboration, and professional software engineering.
+- AI/ML Intern at Nexvia Technologies (Oct 2026 – Nov 2026, Remote): Production AI/ML workflows, agent tooling, collaboration, and professional software engineering.
 - Software Engineer Intern at Soft Pro (Jul 2025 – Sep 2025, Noida, India): Backend REST APIs with Java 17, Spring Boot 3, MySQL, Hibernate ORM (~20% lower response times); Postman test suites and 15+ backend defect fixes.
 
 Verified Education:
