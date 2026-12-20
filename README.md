@@ -1,18 +1,21 @@
 # ShivSastra
 
-Personal digital headquarters for **Shivam Shukla** — backend systems, agentic AI, and AI security.
+[Portfolio](https://www.jiosi.online/) · [Résumé](https://www.jiosi.online/resume.pdf) · [Contact](https://www.jiosi.online/contact)
 
-> Portfolio · Services · Digital Store · AI Assistant · Admin Platform · Lab
+Shivam Shukla’s engineering portfolio. The homepage brings together project demos, case studies, experience and skills. The same Next.js app serves a digital store, services, a lab and an admin dashboard.
 
-## Overview
-
-ShivSastra is a full-stack platform that combines a personal portfolio, a digital product store with Razorpay-powered checkout, an AI-powered site assistant, a CMS-backed admin dashboard, and an isolated personal lab — all running on a single Next.js 16 deployment.
+| Featured work | Status | Explore |
+|---|---|---|
+| JIOSI Inbox | In development | [Product overview](https://www.jiosi.online/products/inbox) |
+| Yojna Setu | Scheme discovery demo | [Live demo](https://yojna-setu-demo.onrender.com/) · [Source](https://github.com/shivam-shukla888/Yojna-Setu) |
+| QuickEats | Food ordering demo | [Live demo](https://quickeats-sandy.vercel.app/) · [Source](https://github.com/shivam-shukla888/QuickEats-Ordering-System) |
 
 ### Core Sections
 
 | Route | Purpose |
 |---|---|
-| `/` | Hero landing with work highlights, featured projects, and store showcase |
+| `/` | Selected work, experience, skills and contact links |
+| `/resume` | One-page résumé with PDF download |
 | `/about` | Background, philosophy, and professional profile |
 | `/profile` | Recruiter-focused founder profile, selected engineering work, and professional links |
 | `/projects` | Portfolio of engineering work (dynamic pages per project) |
@@ -45,7 +48,7 @@ ShivSastra is a full-stack platform that combines a personal portfolio, a digita
 - **Display Serif:** Playfair Display
 - **Body Sans:** Plus Jakarta Sans
 - **Metadata Mono:** JetBrains Mono
-- **Palette:** Warm ivory (`#F5F2ED`), charcoal (`#1A1D20`), oxblood (`#76323F`), grain (`#D7CEC7`) and tan (`#C09F80`), with sharp 0px geometry
+- **Palette:** Warm ivory (`#F5F2ED`), charcoal (`#1A1D20`), oxblood (`#76323F`), grain (`#D7CEC7`) and tan (`#C09F80`), with translucent icon tiles and staggered project cards
 
 ## Architecture
 
@@ -92,9 +95,13 @@ supabase/
 
 ## Getting Started
 
-### Prerequisites
+### Local preview
 
-- Node.js 20+
+With Node.js 24 installed, run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000). The portfolio uses built-in project and profile data when Supabase is unconfigured. Use the integrations below to exercise the connected features.
+
+### Full setup
+
+- Node.js 22 or later (24 recommended)
 - A [Supabase](https://supabase.com) project
 - [Upstash Redis](https://upstash.com) instance
 - [Razorpay](https://razorpay.com) account (for store payments)
@@ -108,7 +115,7 @@ supabase/
    ```bash
    git clone https://github.com/shivam-shukla888/ShivSastra.git
    cd ShivSastra
-   npm install
+   npm ci
    ```
 
 2. **Configure environment:** Copy `.env.example` to `.env.local` and fill in your keys:
@@ -153,13 +160,13 @@ supabase/
 ## Build & Quality
 
 ```bash
-npm run lint      # ESLint
+npm run check     # ESLint and TypeScript
 npm run build     # Production build
 ```
 
 ## Key Features
 
-- **AI Site Assistant** — Groq-powered conversational widget embedded across all pages, with site-aware context and safe markdown rendering
+- **AI Site Assistant** — Groq-powered conversational widget available outside the homepage and résumé, with site-aware context and safe markdown rendering
 - **Digital Store** — Full e-commerce with product catalog, category browsing (AI Agents, Design, Digital Products), customer reviews, Razorpay checkout, webhook-verified payments, and secure digital download delivery
 - **Contact Pipeline** — Turnstile-protected form → Supabase persistence → Resend email notification (with optional auto-reply) → distributed rate limiting via Upstash Redis
 - **Admin Dashboard** — Single-admin protected CMS for managing projects, services, store products, orders, contacts, lab entries, and profile
@@ -174,4 +181,4 @@ npm run build     # Production build
 
 ## License
 
-Private. All rights reserved.
+All rights reserved.
