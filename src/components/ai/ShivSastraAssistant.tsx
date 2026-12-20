@@ -221,12 +221,12 @@ export function ShivSastraAssistant() {
       {/* 
         Single Viewport Anchor Container:
         - Deterministically positioned at bottom-right
-        - On mobile: bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] right-4, guaranteeing clearance over the 56px bottom navigation bar
+        - On mobile: bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4
         - On desktop: bottom-6 right-6
         - pointer-events-none ensures user can interact with page content behind transparent bounds
       */}
       <div
-        className="fixed z-50 pointer-events-none select-none flex flex-col items-end bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] right-4 lg:bottom-6 lg:right-6"
+        className="fixed z-50 pointer-events-none select-none flex flex-col items-end bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 lg:bottom-6 lg:right-6"
         aria-live="polite"
       >
         {/* Architectural Chat Panel (rendered cleanly directly above the launcher) */}
@@ -464,20 +464,20 @@ export function ShivSastraAssistant() {
             aria-controls="shivsastra-ai-dialog"
             aria-label={isOpen ? "Close Ask ShivSastra Assistant" : "Ask ShivSastra"}
             className={cn(
-              "group relative flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-none",
+              "group relative flex items-center justify-center gap-2 min-w-12 min-h-12 rounded-[50%] sm:rounded-[28px] sm:px-5",
               "bg-[#1A1D20] text-[#F5F2ED] border border-[#C09F80]/70",
               "hover:border-[#76323F] hover:bg-[#25282B] transition-all duration-150",
-              "shadow-[3px_3px_0px_0px_#C09F80,0_8px_24px_rgba(26,29,32,0.12)] cursor-pointer select-none",
+              "shadow-lg cursor-pointer select-none",
               "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#76323F]"
             )}
           >
             <HamsterMascot size={20} />
-            <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold">
+            <span className="hidden sm:inline font-sans text-sm font-semibold">
               {isOpen ? "Close Assistant" : "Ask ShivSastra"}
             </span>
             <span
               className={cn(
-                "w-1.5 h-1.5 rounded-none transition-colors",
+                "hidden",
                 isOpen ? "bg-[#C09F80]" : "bg-[#76323F]"
               )}
             />

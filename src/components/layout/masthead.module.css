@@ -1,0 +1,22 @@
+.header{position:sticky;top:0;z-index:55;background:#f5f2edf5;backdrop-filter:blur(16px);border-bottom:1px solid #d7cec7}
+.bar,.brand,.bar nav,.contact,.toggle{display:flex;align-items:center}
+.bar{max-width:1240px;width:88%;margin:auto;justify-content:space-between;min-height:84px;gap:16px}
+.brand{font:600 27px/1 var(--font-display);letter-spacing:-1.1px;gap:10px}
+.brand svg{color:#76323f;width:32px}
+.bar nav{gap:clamp(18px,2.45vw,42px);font-weight:550;font-size:14px}
+.bar nav a{padding:12px 0}
+.bar nav a:hover,.bar nav a[aria-current]{color:#76323f;text-decoration:underline;text-underline-offset:7px}
+.contact,.toggle{border:1px solid #76323f;color:#76323f;min-height:44px;justify-content:center}
+.contact{gap:14px;font-size:14px;font-weight:650;padding:0 21px}
+.contact:hover{background:#76323f;color:#fff}
+.toggle{display:none}
+@media(max-width:940px){
+.bar{min-height:70px;gap:12px;width:91%}
+.brand{margin-right:auto;font-size:23px;gap:6px}
+.brand svg{width:26px}
+.toggle{display:flex;order:3;border:none;width:40px;cursor:pointer}
+.contact{font-size:13px;gap:6px;padding:0 12px;min-height:40px}
+.bar nav{display:none}
+.bar .expanded{position:absolute;display:grid;top:100%;left:0;width:100%;padding:18px 5% 26px;gap:0;background:#f5f2ed;box-shadow:0 24px 24px #28151d14;max-height:calc(100dvh - 70px);overflow:auto}
+.bar nav a{border-top:1px solid #d7cec7;font-size:17px}
+}

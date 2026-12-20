@@ -18,19 +18,19 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-[#D7CEC7] leading-relaxed max-w-sm font-sans">
-              Software engineering and AI systems studio founded by Shivam Shukla. Engineering production Agentic AI workflows, high-throughput backend platforms, and client-owned digital assets.
+              Shivam Shukla’s engineering portfolio. Explore my projects, automation tools and technical notes.
             </p>
 
             <div className="flex flex-col gap-1 pt-2 font-mono text-xs text-[#C09F80]">
               <span>AI Systems &amp; Software Engineering Studio</span>
-              <span className="text-[#565656]">Location: India</span>
+              <span className="text-[#D7CEC7]">India</span>
             </div>
           </div>
 
           {/* Priority 1: Store & Services */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-[#F5F2ED] font-semibold flex items-center gap-2">
-              <span>Solutions &amp; Atelier</span>
+              <span>Services &amp; Store</span>
               <span className="font-mono text-[9px] uppercase px-1.5 py-0.2 rounded-none bg-[#76323F] text-[#FFFFFF]">
                 Primary
               </span>
@@ -165,7 +165,7 @@ export function Footer() {
               <ArrowUpRight className="w-3 h-3 text-[#C09F80]" />
             </a>
             <a
-              href="https://linkedin.com/in/shivamshukla888"
+              href="https://www.linkedin.com/in/shivam-shukla-186276374/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#F5F2ED] transition-colors inline-flex items-center gap-1"

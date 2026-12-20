@@ -94,7 +94,7 @@ export const YOJNA_SETU_PROJECT: Project = {
   title: "Yojna Setu",
   editionCode: "YS-V2",
   summary:
-    "AI + deterministic systems architecture. Natural-language intake → structured criteria → deterministic Java rules → PostgreSQL. AI handles language; application logic handles decisions. Tested over 82 welfare schemes with 42/42 verified tests.",
+    "A scheme explorer with explainable eligibility checks. The browser demo uses 82 sample records and runs independently of the Java backend.",
   caseStudyMarkdown: null,
   coverImageUrl: "/images/projects/yojna-setu/cover.svg",
   category: "AI + Deterministic Systems",
@@ -107,7 +107,7 @@ export const YOJNA_SETU_PROJECT: Project = {
     "AWS EC2",
   ],
   projectYear: 2026,
-  liveUrl: null,
+  liveUrl: "https://yojna-setu-demo.onrender.com/",
   githubUrl: "https://github.com/shivam-shukla888/Yojna-Setu",
   isFeatured: true,
   sortOrder: 3,
@@ -155,7 +155,7 @@ JIOSI Inbox is a production-grade AI email productivity platform engineered for 
   ],
   projectYear: 2026,
   liveUrl: "https://inbox.jiosi.online",
-  githubUrl: "https://github.com/shivam-shukla888/Inbox-jiosi.online",
+  githubUrl: "https://github.com/shivam-shukla888/inbox.jiosi.online",
   isFeatured: true,
   sortOrder: 1,
   publishedAt: "2026-11-01T12:00:00Z",
@@ -167,7 +167,7 @@ export const QUICKEATS_PROJECT: Project = {
   title: "QuickEats",
   editionCode: "QE-AI",
   summary:
-    "AI-assisted product engineering and application security system. Highlights include server-side price recalculation, ownership validation, JWT refresh-token rotation, real-time STOMP order updates, and conversational AI assistance. Verified with 71 executable @Test methods across 23 backend test classes.",
+    "Browse 96 dishes, apply coupons and track a simulated order. The Spring Boot backend checks prices and quantities before confirming the total.",
   caseStudyMarkdown: `### Executive Summary
 QuickEats is a food ordering and delivery backend engineered to solve critical application security risks and real-time state synchronization challenges.
 
@@ -203,7 +203,7 @@ QuickEats is a food ordering and delivery backend engineered to solve critical a
     "PostgreSQL",
   ],
   projectYear: 2025,
-  liveUrl: null,
+  liveUrl: "https://quickeats-sandy.vercel.app/",
   githubUrl: "https://github.com/shivam-shukla888/QuickEats-Ordering-System",
   isFeatured: true,
   sortOrder: 4,
