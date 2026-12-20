@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, FileArrowDown, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { Code, Database, Circuitry, Cloud, ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, FileArrowDown, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { getProfileSettings } from "@/lib/profile";
 import { getPublishedProjects } from "@/lib/projects";
 import { SITE_URL, serializeJsonLd } from "@/lib/site";
@@ -18,23 +18,40 @@ const showcase = [
   { slug: "inbox", type: "In development", stack: "Spring Boot / React / PostgreSQL",
     copy: "I’m building an email workspace at inbox.jiosi.online to help people prioritise threads, review summaries and draft replies.",
     link: "/products/inbox" },
-  { slug: "yojna-setu", type: "Decision systems", stack: "Java / PostgreSQL / JavaScript",
-    copy: "A scheme finder that explains each match. The live demo lets you change a profile and see which rules pass across 82 sample schemes.",
+  { slug: "yojna-setu", type: "Decision systems", stack: "Java / Groq / Twilio / PostgreSQL",
+    copy: "An AI agent extracts details from a conversation. Java rules check 82 welfare schemes and explain each match.",
     demo: "https://yojna-setu-demo.onrender.com/", link: "/projects/yojna-setu" },
   { slug: "quickeats", type: "Full-stack development", stack: "Java / Spring Boot / React",
-    copy: "An ordering app for 12 sample restaurants. The server recalculates prices and coupons before checkout, then streams order updates.",
+    copy: "Order from 12 sample restaurants. Spring Boot checks prices and coupons at checkout, then streams order updates.",
     demo: "https://quickeats-sandy.vercel.app/", link: "/projects/quickeats" },
 ];
 
 const experience = [
-  ["2026", "Nexvia Technologies", "AI / ML Intern", "Built and tested tools for AI workflows, with a focus on validating inputs and measuring response times."],
-  ["2025", "Soft Pro", "Software Engineer Intern", "Developed Java APIs with Spring Boot and Hibernate, tuned MySQL queries and wrote regression tests in Postman."],
+  ["Oct – Nov 2026", "Nexvia Technologies", "AI/ML Intern · Remote", "I helped implement, test and document machine learning workflows with the engineering team."],
+  ["Jul – Sep 2025", "Soft Pro", "Software Engineer Intern · Noida", "I built REST APIs in Java 17, fixed 15+ backend bugs and helped cut API response times by about 20%."],
 ];
-const offerings = [
-  ["products","Digital products","Explore automation kits and templates for lead qualification and customer support.","/store"],
-  ["services","Services","Work with me on backend APIs, workflow automation or AI integrations.","/services"],
-  ["lab","Engineering lab","Explore experiments and notes on how I design and test software.","/lab"],
+
+const skills = [
+  {icon: Code, title:"Backend", tools:"Java, Spring Boot, REST APIs, Hibernate"},
+  {icon: Circuitry, title:"AI agents", tools:"LLM integration, tool calling, Groq"},
+  {icon: Database, title:"Data", tools:"PostgreSQL, MySQL, Supabase"},
+  {icon: Cloud, title:"Cloud & delivery", tools:"AWS, Docker, GitHub Actions, Linux"},
 ];
+
+function Waterfall(){
+  return <svg className={s.waterfall} aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="silk" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#b26a57" stopOpacity="0"/>
+        <stop offset=".56" stopColor="#a66472" stopOpacity=".28"/>
+        <stop offset="1" stopColor="#c98565" stopOpacity=".5"/>
+      </linearGradient>
+    </defs>
+    {Array.from({length:52},(_,i)=>
+      <path key={i} d={`M 180 ${810-i*2} C 900 ${730+i*4} ${520+i*9} ${160+i*6} 980 ${315+i*2} S ${1390+i*4} ${625-i*13} 1520 ${-120+i*13}`}
+        fill="none" stroke="url(#silk)" strokeWidth=".85"/>)}
+  </svg>
+}
 
 function Portrait() {
   return <div className={s.art}>
@@ -51,9 +68,9 @@ function Portrait() {
     <div className={s.photo}>
       <Image src="/images/edition/portrait.webp" alt="Shivam Shukla" fill sizes="(max-width: 760px) 80vw, 460px" preload unoptimized/>
     </div>
-    <svg className={s.star} viewBox="0 0 100 100" aria-hidden="true">
-      {Array.from({length:8},(_,i)=><path key={i} transform={`rotate(${i*22.5} 50 50)`} d="M50 0V100" stroke="currentColor" strokeWidth="5"/>)}
-    </svg>
+    <div className={s.tiles} aria-hidden="true">
+      <span><Code weight="bold"/></span><span><Database weight="duotone"/></span><span><Circuitry weight="duotone"/></span>
+    </div>
   </div>;
 }
 
@@ -67,11 +84,12 @@ export default async function HomePage() {
   const [first,...rest] = profile.fullName.trim().split(/\s+/);
   return <div className={s.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
+    <div className={s.stage}><Waterfall/>
     <section className={s.hero} aria-labelledby="intro">
       <div className={s.intro}>
         <div className={s.eyebrow}><span/> Backend &amp; AI Engineer</div>
         <h1 id="intro">{first}<br/><em>{rest.join(" ")}.</em></h1>
-        <p>I build backend systems and AI tools, from real-time food ordering to assistants that explain their decisions.</p>
+        <p>I build Java backends and AI agents that turn conversations into actions, from finding welfare schemes to sorting email.</p>
         <div className={s.actions}>
           <a className={s.primary} href="#work">View my work <ArrowDown size={18}/></a>
           <a className={s.outline} href="/resume.pdf" target="_blank" rel="noopener noreferrer"><FileArrowDown size={19}/> Résumé</a>
@@ -83,21 +101,21 @@ export default async function HomePage() {
         </div>
       </div>
       <Portrait/>
-    </section>
+    </section></div>
 
     <section id="work" className={s.work}>
       <div className={s.wrap}>
         <div className={s.heading}>
           <h2>Selected <em>work</em></h2>
-          <Link href="/projects">All projects <ArrowUpRight/></Link>
+          <a href={profile.githubUrl || "https://github.com/shivam-shukla888"}>More on GitHub <ArrowUpRight/></a>
         </div>
         <div className={s.grid}>
           {showcase.map(item=>{
             const project=projects.find(p=>p.slug===item.slug);
             if (!project) return null;
             return <article key={item.slug} className={s.project}>
-              <Link href={item.link} className={s.cover} aria-label={'Explore '+project.title}>
-                <Image src={'/images/edition/'+item.slug+'.webp'} alt="" width={1024} height={630} unoptimized/>
+              <Link href={item.demo || item.link} className={s.cover} aria-label={'Explore '+project.title}>
+                <Image src={'/images/edition/'+item.slug+'.webp'} alt="" width={1024} height={630} loading="eager" unoptimized/>
               </Link>
               <div className={s.label}>{item.type}</div>
               <h3><Link href={item.link}>{project.title}</Link></h3>
@@ -114,26 +132,36 @@ export default async function HomePage() {
       </div>
     </section>
 
-    <section id="credibility" className={s.background}>
+    <section id="experience" className={s.background}>
       <div>
-        <div className={s.label}>About me</div>
+        <div className={s.label}>Experience</div>
         <h2>My <em>background</em></h2>
-        <p>I’m a 2026 computer science graduate based in India. I work in Java, Python and TypeScript. I’m especially interested in where language models help and where a simple rule makes a decision easier to explain.</p>
-        <Link href="/profile">Full profile <ArrowUpRight/></Link>
+        <p>I graduated in 2026 with a B.Tech in Computer Science and Engineering from Shri Ram Murti Smarak College of Engineering, Technology &amp; Research in Bareilly, India.</p>
+        <a href="/resume.pdf" download="Shivam-Shukla-Resume.pdf"><FileArrowDown size={19}/> Download résumé</a>
       </div>
       <div>{experience.map(([year,name,role,note])=><article key={year}>
-        <time>{year}</time><div><h3>{name}</h3><b>{role}</b><p>{note}</p></div>
+        <div className={s.date}>{year}</div><div><h3>{name}</h3><b>{role}</b><p>{note}</p></div>
       </article>)}</div>
     </section>
-    <section className={s.studio}>
-      <div className={s.wrap}><h2>Inside <em>ShivSastra</em></h2>
-        <div className={s.grid}>{offerings.map(([id,title,copy,path])=>
-          <Link key={id} id={id} href={path}><h3>{title}<ArrowUpRight/></h3><p>{copy}</p></Link>)}</div>
+    <section id="skills" className={s.studio}>
+      <div className={s.wrap}><h2>Tools I <em>work with</em></h2>
+        <div className={s.tools}>{skills.map(({icon:Icon,title,tools})=>
+          <div key={title}><span><Icon weight="duotone" size={29}/></span><h3>{title}</h3><p>{tools}</p></div>)}</div>
+        <div className={s.credentials}>
+          <a href="https://drive.google.com/file/d/1_eiCRXeDsavFe0KLQ0MRZbmvYeNuTgy4/view?usp=drivesdk">AWS Cloud Practitioner Essentials <ArrowUpRight/></a>
+          <a href="https://leetcode.com/u/thunderss2602/">150+ problems on LeetCode <ArrowUpRight/></a>
+        </div>
       </div>
     </section>
-    <section className={s.end}>
-      <h2>Have a project <em>in mind?</em></h2>
-      <Link className={s.primary} href="/contact">Get in touch <ArrowUpRight size={20}/></Link>
+    <section id="contact" className={s.end}>
+      <div><div className={s.label}>Contact</div><h2>Let’s <em>talk.</em></h2></div>
+      <div>
+        {profile.email && <a className={s.email} href={'mailto:'+profile.email}>{profile.email} <ArrowUpRight/></a>}
+        <div className={s.social}>
+          {profile.linkedinUrl && <a href={profile.linkedinUrl}><LinkedinLogo weight="fill" size={21}/> LinkedIn</a>}
+          <Link href="/contact">Contact form <ArrowUpRight/></Link>
+        </div>
+      </div>
     </section>
   </div>;
 }
