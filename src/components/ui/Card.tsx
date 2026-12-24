@@ -29,7 +29,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={cn(base, variantClasses[variant] || variantClasses.default, hoverClasses, className)}
+        className={cn("public-card", base, variantClasses[variant] || variantClasses.default, hoverClasses, className)}
         {...props}
       >
         {children}

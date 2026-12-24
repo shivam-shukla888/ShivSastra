@@ -143,9 +143,9 @@ const DIGITAL_PRODUCTS = [
 
 export default function ProductsPage() {
   return (
-    <div className="flex flex-col w-full bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial flex flex-col w-full bg-[var(--paper)] text-[var(--ink)]">
       {/* 1. WARM EDITORIAL HERO BANNER */}
-      <section className="relative w-full bg-[#F5F2ED] text-[#1A1D20] pt-20 md:pt-28 pb-16 md:pb-24 border-b border-[#C09F80]/30 overflow-hidden">
+      <section className="relative w-full bg-[var(--paper)] text-[var(--ink)] lead-space border-b border-[#C09F80]/30 overflow-hidden">
         {/* Warm atmospheric lighting wash */}
         <div className="hero-glow-warm pointer-events-none" />
         <div className="hero-glow-right pointer-events-none" />
@@ -172,7 +172,7 @@ export default function ProductsPage() {
       </section>
 
       {/* 2. FLAGSHIP PRODUCT: JIOSI INBOX */}
-      <section className="w-full py-16 md:py-24 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section className="w-full py-16 md:py-24 bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-6">
             <div className="flex items-center gap-2">
@@ -250,8 +250,8 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="p-1 border border-[#D7CEC7] bg-[#F5F2ED] shadow-[4px_4px_0px_0px_#D7CEC7] group">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
+                  <div className="paper-panel p-1 border border-[#D7CEC7] bg-[#F5F2ED]  group">
+                    <div className="picture-frame relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
                       <Image
                         src="/images/products/inbox/inbox-desktop-overview.png"
                         alt="JIOSI Inbox SaaS Platform Interface"
@@ -269,7 +269,7 @@ export default function ProductsPage() {
       </section>
 
       {/* 3. DIGITAL AGENT TEMPLATES & TOOLKITS */}
-      <section className="w-full py-20 md:py-28 bg-[#F5F2ED] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[#F5F2ED] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-14">
             <div className="flex items-center justify-between pb-6 border-b border-[#C09F80]/30">
@@ -285,7 +285,7 @@ export default function ProductsPage() {
               {DIGITAL_PRODUCTS.map((product) => (
                 <div
                   key={product.id}
-                  className="p-6 md:p-8 space-y-6 flex flex-col justify-between bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group"
+                  className="paper-panel p-6 md:p-8 space-y-6 flex flex-col justify-between bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">

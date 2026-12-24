@@ -109,7 +109,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     : null;
 
   return (
-    <article className="w-full pt-16 md:pt-24 pb-20 md:pb-28">
+    <article className="editorial w-full lead-space">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
@@ -175,7 +175,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="space-y-16">
               {/* Engagement Model (Strictly Omitted if Empty) */}
               {service.engagementModel && (
-                <div className="p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] space-y-3">
+                <div className="paper-panel p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] space-y-3">
                   <span className="font-sans text-xs uppercase tracking-[0.08em] text-[var(--color-ink-secondary)] font-medium">
                     Engagement Model
                   </span>
@@ -200,7 +200,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     {service.deliverables.map((item, index) => (
                       <li
                         key={index}
-                        className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-start gap-3"
+                        className="paper-panel p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-start gap-3"
                       >
                         <span className="text-[var(--color-accent)] select-none">
                           —
@@ -232,7 +232,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <InnerPageEntrance delayIndex={2}>
             <div className="space-y-16">
               {/* Concluding CTA Banner */}
-              <div className="p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="paper-panel p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-1">
                   <h2 className="font-display text-2xl font-normal text-[var(--color-ink-primary)]">
                     Interested in this service?

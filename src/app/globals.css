@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./editorial.css";
 
 @theme {
   /* Warm Editorial Luxury Brand Colour Tokens */

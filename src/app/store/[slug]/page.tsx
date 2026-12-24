@@ -1,3 +1,4 @@
+import { ProductArtwork } from "@/components/studio/Publication";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -167,7 +168,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   return (
-    <article className="w-full pt-16 md:pt-24 pb-20 md:pb-28">
+    <article className="editorial w-full lead-space">
       {productJsonLd && (
         <script
           type="application/ld+json"
@@ -260,7 +261,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
 
                 {product.slug === "yojna-setu" && (
-                  <div className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="paper-panel p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] font-semibold">
                         Engineering Case Study Available
@@ -280,7 +281,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
 
                 {product.formattedPrice === "Discontinued" && (
-                  <div className="p-4 border border-rose-600/30 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="paper-panel p-4 border border-rose-600/30 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <span className="font-mono text-xs uppercase tracking-wider text-rose-700 dark:text-rose-400 font-semibold">
                         Discontinued Product
@@ -300,7 +301,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 )}
 
                 {/* Production Reliability & Security Guarantees */}
-                <div className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+                <div className="paper-panel p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
                   <div className="flex items-center gap-2 text-[var(--color-ink-primary)]">
                     <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span className="font-semibold">We prioritize security</span>
@@ -328,8 +329,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <InnerPageEntrance delayIndex={1}>
             <div className="space-y-16">
               {/* Visual Frame */}
-              {product.previewImageUrl && (
-                <div className="w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] overflow-hidden relative">
+              {product.previewImageUrl ? (
+                <div className="picture-frame w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] overflow-hidden relative">
                   <Image
                     src={product.previewImageUrl}
                     alt={product.title}
@@ -339,7 +340,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     sizes="(max-width: 896px) 100vw, 896px"
                   />
                 </div>
-              )}
+              ) : <ProductArtwork item={product}/>}
 
               {/* Overview & Description */}
               {product.description && (
@@ -373,7 +374,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     {product.features.map((feature, idx) => (
                       <li
                         key={idx}
-                        className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-start gap-3"
+                        className="paper-panel p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-start gap-3"
                       >
                         <span className="text-[var(--color-accent)] font-mono text-sm leading-none mt-0.5">
                           ✓
@@ -398,7 +399,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       System Requirements
                     </h2>
                   </div>
-                  <div className="p-6 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] font-mono text-xs text-[var(--color-ink-secondary)] whitespace-pre-line leading-relaxed">
+                  <div className="paper-panel p-6 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] font-mono text-xs text-[var(--color-ink-secondary)] whitespace-pre-line leading-relaxed">
                     {product.requirements}
                   </div>
                 </section>
@@ -424,7 +425,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       {reviews.map((rev) => (
                         <div
                           key={rev.id}
-                          className="p-6 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] space-y-3"
+                          className="paper-panel p-6 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] space-y-3"
                         >
                           <div className="flex items-center justify-between text-xs font-mono">
                             <div>
@@ -448,7 +449,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       ))}
                     </div>
                   ) : (
-                    <div className="p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] text-center space-y-2">
+                    <div className="paper-panel p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] text-center space-y-2">
                       <p className="font-mono text-xs text-[var(--color-ink-secondary)]">
                         No reviews yet for this product.
                       </p>
@@ -490,7 +491,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       <Link
                         key={rel.id}
                         href={`/store/${rel.slug}`}
-                        className="border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] p-6 space-y-3 hover:border-[var(--color-ink-primary)] transition-colors group flex flex-col justify-between"
+                        className="paper-panel border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] p-6 space-y-3 hover:border-[var(--color-ink-primary)] transition-colors group flex flex-col justify-between"
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-ink-secondary)]">

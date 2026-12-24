@@ -239,7 +239,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     : null;
 
   return (
-    <article className="w-full pt-16 md:pt-24 pb-20 md:pb-28">
+    <article className="editorial w-full lead-space">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
@@ -338,7 +338,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               {/* Visual Frame */}
               <div className="w-full">
                 {project.coverImageUrl ? (
-                  <div className="w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] overflow-hidden relative">
+                  <div className="picture-frame w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] overflow-hidden relative">
                     <Image
                       src={project.coverImageUrl}
                       alt={project.title}
@@ -349,7 +349,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     />
                   </div>
                 ) : (
-                  <div className="w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-center justify-center p-8">
+                  <div className="paper-panel w-full aspect-[16/10] border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex items-center justify-center p-8">
                     <span className="font-sans text-xs text-[var(--color-ink-secondary)]">
                       [Project visual pending]
                     </span>
@@ -392,7 +392,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <InnerPageEntrance delayIndex={2}>
             <div className="space-y-16">
               {/* Contact Inquiry CTA Banner */}
-              <div className="p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="paper-panel p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="space-y-1">
                   <h2 className="font-display text-2xl font-normal text-[var(--color-ink-primary)]">
                     Questions about this project?

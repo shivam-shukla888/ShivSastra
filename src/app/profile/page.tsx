@@ -138,9 +138,9 @@ export default async function ProfilePage() {
   ].filter((item): item is { label: string; href: string; icon: typeof Code2 | typeof LinkIcon | typeof ExternalLink } => Boolean(item.href));
 
   return (
-    <div className="w-full bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial w-full bg-[var(--paper)] text-[var(--ink)]">
       {/* 1. HERO PROFILE INTRODUCTION */}
-      <section className="relative border-b border-[#C09F80]/40 py-16 sm:py-20 md:py-24 overflow-hidden">
+      <section className="relative border-b border-[#C09F80]/40 section-space overflow-hidden">
         {/* Warm atmospheric light wash */}
         <div className="hero-glow-warm pointer-events-none" />
         <div className="hero-glow-right pointer-events-none" />
@@ -149,8 +149,8 @@ export default async function ProfilePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-4 max-w-sm mx-auto lg:mx-0 w-full">
               {/* Double Hairline Luxury Portrait Frame */}
-              <div className="p-1.5 border border-[#D7CEC7] bg-[#FAF8F5] shadow-[6px_6px_0px_0px_#C09F80] group">
-                <div className="relative aspect-[4/5] border border-[#D7CEC7] bg-[#1A1D20] overflow-hidden">
+              <div className="paper-panel p-1.5 border border-[#D7CEC7] bg-[#FAF8F5]  group">
+                <div className="picture-frame relative aspect-[4/5] border border-[#D7CEC7] bg-[#1A1D20] overflow-hidden">
                   <Image
                     src="/images/shivam-shukla.jpg"
                     alt="Shivam Shukla"
@@ -266,7 +266,7 @@ export default async function ProfilePage() {
                 return (
                   <div
                     key={category.title}
-                    className="p-6 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group space-y-4"
+                    className="paper-panel p-6 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group space-y-4"
                   >
                     <div className="flex items-center gap-3 pb-3 border-b border-[#D7CEC7]">
                       <div className="w-8 h-8 rounded-none bg-[#FAF8F5] text-[#76323F] border border-[#D7CEC7] group-hover:border-[#76323F] shadow-[1px_1px_0px_0px_#C09F80] flex items-center justify-center shrink-0 transition-colors">
@@ -313,7 +313,7 @@ export default async function ProfilePage() {
                 {VERIFIED_EXPERIENCE.map((item) => (
                   <div
                     key={`${item.company}-${item.role}`}
-                    className="p-6 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group space-y-3"
+                    className="paper-panel p-6 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group space-y-3"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
@@ -355,7 +355,7 @@ export default async function ProfilePage() {
                 </h2>
               </div>
 
-              <div className="p-6 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] transition-colors space-y-3">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F] transition-colors space-y-3">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Bachelor of Technology
                 </span>
@@ -373,7 +373,7 @@ export default async function ProfilePage() {
                 </p>
               </div>
 
-              <div className="p-6 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] transition-colors space-y-3">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F] transition-colors space-y-3">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Core Engineering Ethos
                 </span>
@@ -420,7 +420,7 @@ export default async function ProfilePage() {
                 <div>
                   {project.coverImageUrl && (
                     <div className="p-1 border-b border-[#D7CEC7] bg-[#F5F2ED]">
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
+                      <div className="picture-frame relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
                         <Image
                           src={project.coverImageUrl}
                           alt={project.title}

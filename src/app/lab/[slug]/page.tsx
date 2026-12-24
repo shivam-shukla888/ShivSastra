@@ -85,7 +85,7 @@ function SafeMarkdownRenderer({ content }: { content: string }) {
           const codeBody = lines.slice(1, -1).join("\n");
           return (
             <div key={idx} className="relative group my-4">
-              <pre className="p-4 bg-[var(--color-surface-dark)] text-[var(--color-dark-ink-primary)] font-mono text-xs overflow-x-auto border border-[var(--color-dark-hairline)] pr-16 leading-relaxed">
+              <pre className="paper-panel p-4 bg-[var(--color-surface-dark)] text-[var(--color-dark-ink-primary)] font-mono text-xs overflow-x-auto border border-[var(--color-dark-hairline)] pr-16 leading-relaxed">
                 <code>{codeBody}</code>
               </pre>
               <div className="absolute top-3 right-3">
@@ -203,7 +203,7 @@ export default async function LabDetailPage({ params }: LabDetailPageProps) {
     : null;
 
   return (
-    <article className="w-full pt-16 md:pt-24 pb-20 md:pb-28">
+    <article className="editorial w-full lead-space">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
@@ -273,7 +273,7 @@ export default async function LabDetailPage({ params }: LabDetailPageProps) {
                   <SafeMarkdownRenderer content={entry.contentMarkdown} />
                 </section>
               ) : (
-                <div className="p-8 border border-dashed border-[var(--color-hairline)] text-center space-y-1">
+                <div className="paper-panel p-8 border border-dashed border-[var(--color-hairline)] text-center space-y-1">
                   <p className="font-sans text-xs text-[var(--color-ink-secondary)]">
                     [Content pending]
                   </p>

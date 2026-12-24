@@ -19,7 +19,7 @@ export function YojnaSetuCaseStudy() {
   const data = YOJNA_SETU_DATA;
 
   return (
-    <article className="w-full pt-16 md:pt-24 pb-20 md:pb-28 selection:bg-[var(--color-accent)] selection:text-white">
+    <article className="editorial w-full lead-space selection:bg-[var(--color-accent)] selection:text-white">
       <ScrollProgress />
       <BackToTop />
 

@@ -1,7 +1,9 @@
+import { Skills } from "./Skills";
+import PortfolioMotion from "./PortfolioMotion";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Code, Database, Circuitry, Cloud, ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, FileArrowDown, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { Code, Database, Circuitry, ArrowDown, ArrowUpRight, GithubLogo, LinkedinLogo, FileArrowDown, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { getProfileSettings } from "@/lib/profile";
 import { getPublishedProjects } from "@/lib/projects";
 import { SITE_URL, serializeJsonLd } from "@/lib/site";
@@ -31,12 +33,7 @@ const experience = [
   ["Jul – Sep 2025", "Soft Pro", "Software Engineer Intern · Noida", "I built REST APIs in Java 17, fixed 15+ backend bugs and helped cut API response times by about 20%."],
 ];
 
-const skills = [
-  {icon: Code, title:"Backend", tools:"Java, Spring Boot, REST APIs, Hibernate"},
-  {icon: Circuitry, title:"AI agents", tools:"LLM integration, tool calling, Groq"},
-  {icon: Database, title:"Data", tools:"PostgreSQL, MySQL, Supabase"},
-  {icon: Cloud, title:"Cloud & delivery", tools:"AWS, Docker, GitHub Actions, Linux"},
-];
+
 
 function Waterfall(){
   return <svg className={s.waterfall} aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="none">
@@ -83,6 +80,7 @@ export default async function HomePage() {
   };
   const [first,...rest] = profile.fullName.trim().split(/\s+/);
   return <div className={s.page}>
+    <PortfolioMotion/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(jsonLd)}}/>
     <div className={s.stage}><Waterfall/>
     <section className={s.hero} aria-labelledby="intro">
@@ -92,7 +90,8 @@ export default async function HomePage() {
         <p>I build Java backends and AI agents that turn conversations into actions, from finding welfare schemes to sorting email.</p>
         <div className={s.actions}>
           <a className={s.primary} href="#work">View my work <ArrowDown size={18}/></a>
-          <a className={s.outline} href="/resume.pdf" target="_blank" rel="noopener noreferrer"><FileArrowDown size={19}/> Résumé</a>
+          <Link className={s.outline} href="/store">View my store <ArrowUpRight size={18}/></Link>
+          <a className={s.resumeLink} href="/resume.pdf" target="_blank" rel="noopener noreferrer"><FileArrowDown size={19}/> Résumé</a>
         </div>
         <div className={s.social}>
           {profile.githubUrl && <a href={profile.githubUrl}><GithubLogo weight="fill" size={20}/> GitHub</a>}
@@ -145,8 +144,7 @@ export default async function HomePage() {
     </section>
     <section id="skills" className={s.studio}>
       <div className={s.wrap}><h2>Tools I <em>work with</em></h2>
-        <div className={s.tools}>{skills.map(({icon:Icon,title,tools})=>
-          <div key={title}><span><Icon weight="duotone" size={29}/></span><h3>{title}</h3><p>{tools}</p></div>)}</div>
+        <Skills/>
         <div className={s.credentials}>
           <a href="https://drive.google.com/file/d/1_eiCRXeDsavFe0KLQ0MRZbmvYeNuTgy4/view?usp=drivesdk">AWS Cloud Practitioner Essentials <ArrowUpRight/></a>
           <a href="https://leetcode.com/u/thunderss2602/">150+ problems on LeetCode <ArrowUpRight/></a>

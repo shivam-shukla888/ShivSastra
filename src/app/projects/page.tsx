@@ -59,9 +59,9 @@ export default async function ProjectsPage() {
     .sort((a, b) => clientProjectSlugs.indexOf(a.slug) - clientProjectSlugs.indexOf(b.slug));
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial relative w-full overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
       {/* 1. WARM EDITORIAL HERO SECTION */}
-      <section className="relative w-full bg-[#F5F2ED] text-[#1A1D20] pt-20 md:pt-28 pb-16 md:pb-24 border-b border-[#C09F80]/30 overflow-hidden">
+      <section className="relative w-full bg-[var(--paper)] text-[var(--ink)] lead-space border-b border-[#C09F80]/30 overflow-hidden">
         {/* Warm atmospheric lighting wash */}
         <div className="hero-glow-warm pointer-events-none" />
         <div className="hero-glow-right pointer-events-none" />
@@ -106,7 +106,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* 2. CASE STUDY CARDS LIST */}
-      <section className="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section className="section-space bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-16">
             <div className="space-y-12">
@@ -114,14 +114,14 @@ export default async function ProjectsPage() {
                 projects.map((project) => (
                   <div
                     key={project.id}
-                    className="p-6 md:p-10 overflow-hidden bg-[#FAF8F5] border border-[#D7CEC7] shadow-[4px_4px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[4px_4px_0px_0px_#C09F80] transition-colors duration-200 group"
+                    className="paper-panel p-6 md:p-10 overflow-hidden bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                       {/* Image Thumbnail with Double Frame */}
                       <div className="lg:col-span-5">
                         {project.coverImageUrl ? (
-                          <div className="p-1 border border-[#D7CEC7] bg-[#F5F2ED] group-hover:border-[#C09F80] transition-colors">
-                            <div className="w-full aspect-[16/10] overflow-hidden relative bg-[#1A1D20]">
+                          <div className="paper-panel p-1 border border-[#D7CEC7] bg-[#F5F2ED] group-hover:border-[#C09F80] transition-colors">
+                            <div className="picture-frame w-full aspect-[16/10] overflow-hidden relative bg-[#1A1D20]">
                               <Image
                                 src={project.coverImageUrl}
                                 alt={project.title}
@@ -133,7 +133,7 @@ export default async function ProjectsPage() {
                             </div>
                           </div>
                         ) : (
-                          <div className="w-full aspect-[16/10] border border-dashed border-[#C09F80]/50 bg-[#FAF8F5] flex items-center justify-center p-6">
+                          <div className="paper-panel w-full aspect-[16/10] border border-dashed border-[#C09F80]/50 bg-[#FAF8F5] flex items-center justify-center p-6">
                             <span className="font-mono text-xs text-[#565656]">
                               System Architecture Diagram
                             </span>
@@ -272,8 +272,8 @@ export default async function ProjectsPage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-5">
-                  <div className="p-1 border border-[#D7CEC7] bg-[#F5F2ED]">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
+                  <div className="paper-panel p-1 border border-[#D7CEC7] bg-[#F5F2ED]">
+                    <div className="picture-frame relative aspect-[16/10] overflow-hidden bg-[#1A1D20]">
                       <Image
                         src="/images/projects/shivsastra/shivsastra-desktop-overview.png"
                         alt="ShivSastra Digital HQ Platform Architecture"
@@ -290,7 +290,7 @@ export default async function ProjectsPage() {
                   </p>
                   <div className="flex flex-wrap gap-2 text-xs font-mono">
                     {["Next.js 16", "TypeScript", "Supabase RLS", "PostgreSQL", "Razorpay HMAC", "Groq Llama 3"].map((t) => (
-                      <span key={t} className="px-2.5 py-1 bg-[#F5F2ED] text-[#1A1D20] border border-[#D7CEC7]">
+                      <span key={t} className="px-2.5 py-1 bg-[var(--paper)] text-[var(--ink)] border border-[#D7CEC7]">
                         {t}
                       </span>
                     ))}
@@ -300,7 +300,7 @@ export default async function ProjectsPage() {
             </div>
 
             {/* Bottom CTA (Engineering Portfolio Focus) */}
-            <div className="p-8 sm:p-12 border border-[#C09F80]/40 bg-[#1A1D20] text-[#F5F2ED] flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[4px_4px_0px_0px_#565656]">
+            <div className="paper-panel p-8 sm:p-12 border border-[#C09F80]/40 bg-[#1A1D20] text-[#F5F2ED] flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#FAF8F5]/10 text-[#C09F80] border border-[#C09F80]/40 text-xs font-mono font-medium">
                   <span className="w-1.5 h-1.5 rounded-none bg-[#C09F80]" />

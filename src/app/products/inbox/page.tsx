@@ -46,9 +46,9 @@ export const metadata: Metadata = {
 
 export default function JiosiInboxProductPage() {
   return (
-    <div className="flex flex-col w-full bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial flex flex-col w-full bg-[var(--paper)] text-[var(--ink)]">
       {/* 1. WARM EDITORIAL HERO BANNER */}
-      <section className="relative w-full bg-[#F5F2ED] text-[#1A1D20] pt-20 md:pt-28 pb-16 md:pb-24 border-b border-[#C09F80]/30 overflow-hidden">
+      <section className="relative w-full bg-[var(--paper)] text-[var(--ink)] lead-space border-b border-[#C09F80]/30 overflow-hidden">
         {/* Warm atmospheric light wash */}
         <div className="hero-glow-warm pointer-events-none" />
         <div className="hero-glow-right pointer-events-none" />
@@ -110,7 +110,7 @@ export default function JiosiInboxProductPage() {
 
           {/* Large Hero Product Visual with Luxury Double Hairline Frame */}
           <div className="mt-14 max-w-5xl mx-auto border-t-2 border-t-[#76323F] border-x border-b border-[#D7CEC7] bg-[#FAF8F5] p-3 sm:p-4 shadow-[6px_6px_0px_0px_#C09F80] group">
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#D7CEC7] bg-[#1A1D20]">
+            <div className="picture-frame relative aspect-[16/10] w-full overflow-hidden border border-[#D7CEC7] bg-[#1A1D20]">
               <Image
                 src="/images/products/inbox/inbox-desktop-overview.png"
                 alt="JIOSI Inbox Full Desktop Interface"
@@ -125,7 +125,7 @@ export default function JiosiInboxProductPage() {
       </section>
 
       {/* 2. CORE FEATURES BREAKDOWN */}
-      <section id="features" className="w-full py-20 md:py-28 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section id="features" className="w-full section-space bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-16">
             <SectionHeader
@@ -136,7 +136,7 @@ export default function JiosiInboxProductPage() {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+              <div className="paper-panel p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60">
                 <div className="w-10 h-10 bg-[#FAF8F5] text-[#76323F] border border-[#C09F80]/40 flex items-center justify-center">
                   <Sparkles className="w-5 h-5" />
                 </div>
@@ -148,7 +148,7 @@ export default function JiosiInboxProductPage() {
                 </p>
               </div>
 
-              <div className="p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+              <div className="paper-panel p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60">
                 <div className="w-10 h-10 bg-[#FAF8F5] text-[#76323F] border border-[#C09F80]/40 flex items-center justify-center">
                   <Keyboard className="w-5 h-5" />
                 </div>
@@ -160,7 +160,7 @@ export default function JiosiInboxProductPage() {
                 </p>
               </div>
 
-              <div className="p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+              <div className="paper-panel p-8 space-y-4 bg-[#FAF8F5] border border-[#C09F80]/60">
                 <div className="w-10 h-10 bg-[#FAF8F5] text-[#76323F] border border-[#C09F80]/40 flex items-center justify-center">
                   <Mail className="w-5 h-5" />
                 </div>
@@ -175,7 +175,7 @@ export default function JiosiInboxProductPage() {
 
             {/* Additional Secondary Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
-              <div className="p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
                 <h4 className="font-display text-base font-normal text-[#1A1D20]">
                   Honest Empty States
                 </h4>
@@ -184,7 +184,7 @@ export default function JiosiInboxProductPage() {
                 </p>
               </div>
 
-              <div className="p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
                 <h4 className="font-display text-base font-normal text-[#1A1D20]">
                   Multi-Tenant Isolation
                 </h4>
@@ -193,7 +193,7 @@ export default function JiosiInboxProductPage() {
                 </p>
               </div>
 
-              <div className="p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
                 <h4 className="font-display text-base font-normal text-[#1A1D20]">
                   Sub-Second Search
                 </h4>
@@ -202,7 +202,7 @@ export default function JiosiInboxProductPage() {
                 </p>
               </div>
 
-              <div className="p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
+              <div className="paper-panel p-6 bg-[#FAF8F5] border border-[#C09F80]/40 space-y-2">
                 <h4 className="font-display text-base font-normal text-[#1A1D20]">
                   Offline Detection
                 </h4>
@@ -216,7 +216,7 @@ export default function JiosiInboxProductPage() {
       </section>
 
       {/* 3. PRODUCTION BACKEND ARCHITECTURE */}
-      <section className="w-full py-20 md:py-28 bg-[#F5F2ED] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[#F5F2ED] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-16">
             <SectionHeader
@@ -228,7 +228,7 @@ export default function JiosiInboxProductPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 space-y-4">
-                <div className="p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                <div className="paper-panel p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60">
                   <div className="flex items-center gap-2">
                     <Server className="w-5 h-5 text-[#76323F]" />
                     <h4 className="font-display text-lg font-normal text-[#1A1D20]">
@@ -240,7 +240,7 @@ export default function JiosiInboxProductPage() {
                   </p>
                 </div>
 
-                <div className="p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                <div className="paper-panel p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60">
                   <div className="flex items-center gap-2">
                     <Database className="w-5 h-5 text-[#76323F]" />
                     <h4 className="font-display text-lg font-normal text-[#1A1D20]">
@@ -252,7 +252,7 @@ export default function JiosiInboxProductPage() {
                   </p>
                 </div>
 
-                <div className="p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                <div className="paper-panel p-6 space-y-3 bg-[#FAF8F5] border border-[#C09F80]/60">
                   <div className="flex items-center gap-2">
                     <Layers className="w-5 h-5 text-[#76323F]" />
                     <h4 className="font-display text-lg font-normal text-[#1A1D20]">
@@ -266,7 +266,7 @@ export default function JiosiInboxProductPage() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="p-6 bg-[#1A1D20] text-[#D7CEC7] font-mono text-xs border border-[#C09F80]/40 space-y-4 shadow-[4px_4px_0px_0px_#565656]">
+                <div className="paper-panel p-6 bg-[#1A1D20] text-[#D7CEC7] font-mono text-xs border border-[#C09F80]/40 space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-[#C09F80]/20">
                     <span className="text-[#F5F2ED] font-semibold">Architecture Topology</span>
                     <span className="text-[#C09F80]">Target: inbox.jiosi.online</span>
@@ -296,7 +296,7 @@ export default function JiosiInboxProductPage() {
       </section>
 
       {/* 4. SCREENSHOTS GALLERY */}
-      <section className="w-full py-20 md:py-28 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-14">
             <SectionHeader
@@ -308,7 +308,7 @@ export default function JiosiInboxProductPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-3">
-                <div className="relative aspect-[16/10] overflow-hidden border border-[#C09F80]/50 shadow-[2px_2px_0px_0px_#D7CEC7] bg-[#FAF8F5]">
+                <div className="picture-frame relative aspect-[16/10] overflow-hidden border border-[#C09F80]/50 shadow-[2px_2px_0px_0px_#D7CEC7] bg-[#FAF8F5]">
                   <Image
                     src="/images/products/inbox/inbox-threads-view.png"
                     alt="JIOSI Inbox Thread List and Action View"
@@ -328,7 +328,7 @@ export default function JiosiInboxProductPage() {
               </div>
 
               <div className="space-y-3">
-                <div className="relative aspect-[16/10] overflow-hidden border border-[#C09F80]/50 shadow-[2px_2px_0px_0px_#D7CEC7] bg-[#FAF8F5]">
+                <div className="picture-frame relative aspect-[16/10] overflow-hidden border border-[#C09F80]/50 shadow-[2px_2px_0px_0px_#D7CEC7] bg-[#FAF8F5]">
                   <Image
                     src="/images/products/inbox/inbox-detail-view.png"
                     alt="JIOSI Inbox Message Inspector View"

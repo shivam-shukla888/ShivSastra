@@ -18,7 +18,7 @@ export function SectionContainer({
   return (
     <Component
       id={id}
-      className={cn("w-full max-w-[1360px] mx-auto px-5 md:px-8 lg:px-16", className)}
+      className={cn("public-container w-full max-w-[1360px] mx-auto px-5 md:px-8 lg:px-16", className)}
       {...props}
     >
       {children}

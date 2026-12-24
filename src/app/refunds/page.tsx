@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RefundsPage() {
   return (
-    <div className="relative w-full pt-16 md:pt-24 pb-20 md:pb-28 overflow-hidden">
+    <div className="editorial relative w-full lead-space overflow-hidden">
       <ScrollProgress />
       <BackToTop />
       <PageBackground
@@ -52,7 +52,7 @@ export default function RefundsPage() {
         position="top"
       />
       <SectionContainer>
-        <div className="max-w-3xl space-y-12">
+        <div className="reading max-w-3xl space-y-12">
           {/* Header */}
           <InnerPageEntrance delayIndex={0}>
             <div className="space-y-4 pb-8 border-b border-[var(--color-hairline)]">
@@ -136,7 +136,7 @@ export default function RefundsPage() {
                 <p>
                   To request assistance or a refund, please send an email with your purchase details to:
                 </p>
-                <div className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] font-mono text-xs text-[var(--color-ink-primary)] space-y-1">
+                <div className="paper-panel p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] font-mono text-xs text-[var(--color-ink-primary)] space-y-1">
                   <p>Email: theshivamshukla.4uu@gmail.com</p>
                   <p>Subject: Refund Request — [Your Order ID or Email]</p>
                   <p>Please include: Order reference, date of purchase, and a brief description of the issue.</p>

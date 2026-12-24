@@ -257,7 +257,7 @@ export function ContactForm({
             placeholder="Your Name"
             aria-invalid={!!state.errors?.name}
             aria-describedby={state.errors?.name ? "name-error" : undefined}
-            className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 transition-all"
+            className="public-field w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 transition-all"
           />
           {state.errors?.name && (
             <p id="name-error" role="alert" className="font-mono text-xs text-[#76323F] pt-1">
@@ -283,7 +283,7 @@ export function ContactForm({
             placeholder="your.email@company.com"
             aria-invalid={!!state.errors?.email}
             aria-describedby={state.errors?.email ? "email-error" : undefined}
-            className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 transition-all"
+            className="public-field w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 transition-all"
           />
           {state.errors?.email && (
             <p id="email-error" role="alert" className="font-mono text-xs text-[#76323F] pt-1">
@@ -310,7 +310,7 @@ export function ContactForm({
           placeholder="Briefly describe your workflow automation needs, timeline, or product inquiry..."
           aria-invalid={!!state.errors?.brief}
           aria-describedby={state.errors?.brief ? "brief-error" : undefined}
-          className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 resize-y transition-all"
+          className="public-field w-full px-4 py-3 bg-[#FAF8F5] border border-[#C09F80] text-[#1A1D20] placeholder-[#565656]/70 text-sm rounded-none focus:outline-none focus:border-[#76323F] focus:ring-1 focus:ring-[#76323F] disabled:opacity-50 resize-y transition-all"
         />
         {state.errors?.brief && (
           <p id="brief-error" role="alert" className="font-mono text-xs text-[#76323F] pt-1">
@@ -352,7 +352,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={isPending || (Boolean(siteKey) && !turnstileToken)}
-          className="w-full sm:w-auto px-8 py-3.5 rounded-none font-mono text-xs uppercase tracking-wider font-semibold text-[#FFFFFF] bg-[#76323F] hover:bg-[#5A1C29] border border-[#76323F] hover:border-[#C09F80] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-2 shadow-none"
+          className="form-action w-full sm:w-auto px-8 py-3.5 rounded-none font-mono text-xs uppercase tracking-wider font-semibold text-[#FFFFFF] bg-[#76323F] hover:bg-[#5A1C29] border border-[#76323F] hover:border-[#C09F80] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-2 shadow-none"
         >
           {isPending ? (
             <>

@@ -1,3 +1,4 @@
+import Workbench from "./Workbench";
 import React from "react";
 import Link from "next/link";
 import { SectionContainer } from "@/components/layout/SectionContainer";
@@ -5,7 +6,6 @@ import { PageBackground } from "@/components/ui/PageBackground";
 import { InnerPageEntrance } from "@/components/layout/InnerPageEntrance";
 import { getPublishedLabEntries } from "@/lib/lab";
 import {
-  Flask as FlaskConical,
   ArrowRight,
   ArrowLeft,
 } from "@phosphor-icons/react/dist/ssr";
@@ -48,7 +48,7 @@ export default async function LabPage() {
   const entries = await getPublishedLabEntries();
 
   return (
-    <div className="relative w-full pt-16 md:pt-24 pb-20 md:pb-28 overflow-hidden bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial relative w-full lead-space overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
       {/* Warm atmospheric light wash */}
       <div className="hero-glow-warm pointer-events-none" />
       <div className="hero-glow-right pointer-events-none" />
@@ -59,63 +59,9 @@ export default async function LabPage() {
         position="top"
       />
       <SectionContainer className="relative z-10">
-        <div className="max-w-3xl space-y-10">
-          {/* Header Block */}
-          <InnerPageEntrance delayIndex={0}>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-none bg-[#FAF8F5] flex items-center justify-center text-[#76323F] border border-[#C09F80]/50 shadow-[1px_1px_0px_0px_#C09F80]">
-                  <FlaskConical className="w-5 h-5" />
-                </div>
-                <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-tight text-[#1A1D20]">
-                  Architecture Lab
-                </h1>
-              </div>
-
-              <div className="p-6 border border-[#D7CEC7] bg-[#FAF8F5] space-y-2 shadow-[2px_2px_0px_0px_#D7CEC7]">
-                <p className="font-sans text-sm text-[#1A1D20] font-semibold">
-                  Experiments &amp; Technical Prototypes
-                </p>
-                <p className="font-sans text-xs text-[#565656] leading-relaxed">
-                  A personal sandbox for experimental ideas, software builds, and technical notes by Shivam Shukla.
-                </p>
-              </div>
-            </div>
-          </InnerPageEntrance>
-
-          {/* Catalog Entries or Editorial Placeholder */}
-          <InnerPageEntrance delayIndex={1}>
-            <div>
-              {entries.length === 0 ? (
-                <div className="p-8 border border-[#D7CEC7] bg-[#FAF8F5] space-y-4 shadow-[4px_4px_0px_0px_#D7CEC7]">
-                  <div className="space-y-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#76323F] font-semibold block">
-                      Active Development
-                    </span>
-                    <h2 className="font-display text-2xl text-[#1A1D20]">
-                      Current Engineering Experiments
-                    </h2>
-                    <p className="font-sans text-xs sm:text-sm text-[#565656] leading-relaxed">
-                      I am packaging sandbox experiments around Groq LLM tool-calling pipelines, STOMP WebSocket ordering states, and deterministic rules engines. Standalone technical notes and benchmarks will be published here as they pass validation.
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-[#D7CEC7] flex flex-wrap items-center gap-4 text-xs font-mono">
-                    <Link
-                      href="/projects"
-                      className="text-[#76323F] hover:text-[#5a2530] font-semibold underline underline-offset-4"
-                    >
-                      Explore Shipped Case Studies
-                    </Link>
-                    <Link
-                      href="/projects/yojna-setu"
-                      className="text-[#565656] hover:text-[#1A1D20]"
-                    >
-                      Yojna Setu Architecture →
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <div className="divide-y divide-[#D7CEC7] border-y border-[#D7CEC7]">
+        <div className="space-y-10">
+          <Workbench/>
+          {entries.length>0 && <section><h2 className="font-display text-3xl mb-6">Lab notes</h2><div className="divide-y divide-[#D7CEC7] border-y border-[#D7CEC7]">
                   {entries.map((entry) => (
                     <article key={entry.id} className="py-8 space-y-4 group">
                       <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
@@ -179,10 +125,7 @@ export default async function LabPage() {
                     </article>
                   ))}
                 </div>
-              )}
-            </div>
-          </InnerPageEntrance>
-
+</section>}
           {/* Navigation Return */}
           <InnerPageEntrance delayIndex={2}>
             <div className="pt-4">

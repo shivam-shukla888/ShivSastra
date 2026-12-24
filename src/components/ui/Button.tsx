@@ -46,7 +46,7 @@ export function buttonStyles({
     lg: "px-7 py-3.5 text-sm sm:text-base h-12 font-semibold",
   };
 
-  return cn(baseStyles, variantStyles[variant], sizeStyles[size], className);
+  return cn("public-action", "action-"+variant, baseStyles, variantStyles[variant], sizeStyles[size], className);
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

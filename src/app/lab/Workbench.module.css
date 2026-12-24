@@ -1,0 +1,45 @@
+.lab{padding-bottom:50px;color:var(--ink)}
+.lab .kicker{font:500 12px var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--wine)}
+.lab h1{margin:14px 0 20px}.lab em{color:var(--wine)}
+.lab>p{max-width:64ch;font-size:17px;color:var(--muted)}
+.tabs,.line,.examples,.lab button,.diagram b,.diagram span,.diagram div{display:flex;align-items:center;gap:10px}
+.tabs,.examples,.line{flex-wrap:wrap}.line,.diagram span{justify-content:space-between}
+.tabs{margin:32px 0 20px}.lab button{justify-content:center;cursor:pointer;min-height:42px;padding:9px 16px;background:#fffaf4;border:1px solid #76323f40;color:var(--wine);border-radius:40px;font:600 14px var(--font-body);scroll-margin-top:125px}
+.lab button:hover{border-color:var(--wine)}.lab button:disabled{opacity:.68;cursor:wait}
+.lab button[aria-pressed=true],.lab .send{background:var(--action-fill);color:white;box-shadow:var(--action-shadow)}
+.lab :is(input,textarea,select){background:white;border:1px solid #ae968e;border-radius:12px;padding:12px;width:100%;font:15px var(--font-mono);color:#2c2223}
+.lab label{display:block;font-weight:600;font-size:14px}.lab form label{margin-top:20px}.lab label>*{display:block;margin-top:7px}.lab textarea{resize:vertical;min-height:118px}
+.console,.db{background:#fffdf9ed;border:1px solid #e3d5cd;box-shadow:var(--surface-shadow);border-radius:26px;overflow:hidden}
+.console{display:grid;grid-template-columns:1fr 1.12fr}
+.console form,.output,.db{padding:clamp(20px,3.1vw,46px);min-width:0}
+.lab h2{font:500 clamp(28px,3vw,42px)/1.16 var(--font-display);letter-spacing:-.045em}
+.output{background:radial-gradient(ellipse at top right,#542a33,transparent 75%),#241e20;color:var(--paper)}
+.output span,.output .meta{font:13px var(--font-mono);color:#ffdad1}
+.output .meta{background:transparent;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}
+.lab code{display:block;margin:20px 0 0;font:14px var(--font-mono);overflow-wrap:anywhere}
+.console pre{padding:17px 0;max-height:345px;overflow:auto;font:14px/1.65 var(--font-mono);white-space:pre-wrap;border-top:1px solid #ffffff40}
+.ready{display:grid;place-items:center;align-content:center;gap:17px;min-height:310px;color:#ead6d2;text-align:center}
+.ready p{max-width:32ch;font-size:15px}
+.examples{margin-top:12px;gap:7px}.examples button{font:12px var(--font-mono);padding:7px 12px;min-height:38px}
+.lab .send,.lab .trace{margin-top:22px;min-height:48px;padding-inline:22px}
+.db .line select{display:inline-block;margin:0 0 0 10px;width:auto}.db .line strong{color:var(--wine)}
+.diagram{background:radial-gradient(#76323f21 1px,transparent 1px) 0 0/16px 16px,#f7efe8;border-radius:20px;display:grid;grid-template-columns:1fr minmax(100px,21%) 1fr;grid-template-rows:auto 62px auto;margin:24px 0 14px;padding:28px 8%}
+.diagram button{display:block;text-align:left;border-radius:16px;padding:0;min-width:0;overflow:hidden;font:14px var(--font-mono);background:#fffdf9;color:var(--ink);box-shadow:var(--surface-shadow)}
+.diagram button[aria-pressed=true]{color:var(--ink);background:white;border:2px solid var(--wine)}
+.diagram b{padding:13px 18px;background:#efe1de;color:var(--wine)}
+.diagram [aria-pressed=true] b{background:var(--wine);color:white}
+.diagram button:nth-child(2){grid-area:1/3}.diagram button:nth-child(3){grid-area:3/3}.diagram button:nth-child(4){grid-area:3/1}
+.diagram span{padding:6px 18px;border-top:1px solid var(--line)}.diagram small{font-size:11px;color:var(--wine)}
+.diagram div{color:var(--wine);justify-content:center;font:12px var(--font-mono);gap:5px}
+.diagram div svg{width:30px;height:22px}.one{grid-area:1/2}.two{grid-area:2/3}.three{grid-area:3/2;flex-direction:row-reverse}
+.db p{font-size:14px;color:var(--muted)}.inspect{padding-top:22px}.inspect h2{margin-bottom:12px}.scroll{overflow:auto}
+.lab table{margin-top:20px;width:100%;text-align:left;font:14px var(--font-mono)}.lab td,.lab th{padding:14px;border-top:1px solid var(--line)}.lab th{color:var(--wine);background:#f6ece6}
+@media(max-width:800px){.console{grid-template-columns:1fr}.ready{min-height:150px}.diagram{padding:20px}.lab :is(input,textarea,select){font-size:16px}}
+@media(max-width:590px){
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{font-size:12px;gap:5px;padding:10px 4px;min-height:53px}.tabs svg{display:none}
+.diagram{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:8px;padding:12px}
+.diagram button:nth-child(n),.diagram div{grid-area:auto}.diagram div{height:28px;flex-direction:row}
+.diagram button:nth-child(2){order:2}.diagram button:nth-child(3){order:4}.diagram button:nth-child(4){order:6}.one{order:1}.two{order:3}.three{order:5}
+.one svg,.three svg{transform:rotate(90deg)}.diagram span{font-size:12px;padding:4px 10px}.diagram b{padding:9px 10px}
+.lab .db{padding:14px}.db .line label{width:100%}.lab td,.lab th{padding:9px;font-size:12px}.output pre{font-size:12px}.lab .trace{font-size:13px}
+}

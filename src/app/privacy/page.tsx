@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="relative w-full pt-16 md:pt-24 pb-20 md:pb-28 overflow-hidden">
+    <div className="editorial relative w-full lead-space overflow-hidden">
       <ScrollProgress />
       <BackToTop />
       <PageBackground
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
         position="top"
       />
       <SectionContainer>
-        <div className="max-w-3xl space-y-12">
+        <div className="reading max-w-3xl space-y-12">
           {/* Header */}
           <InnerPageEntrance delayIndex={0}>
             <div className="space-y-4 pb-8 border-b border-[var(--color-hairline)]">

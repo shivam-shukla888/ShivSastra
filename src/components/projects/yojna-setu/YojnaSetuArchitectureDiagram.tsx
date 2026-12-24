@@ -57,29 +57,29 @@ export function YojnaSetuArchitectureDiagram() {
       </div>
 
       {/* Visual Pipeline Sequence */}
-      <div className="border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] p-6 sm:p-8 space-y-6">
+      <div className="border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] rounded-[22px] p-4 sm:p-6 space-y-6">
         {/* Step-by-Step Flow */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-[1360px]:grid-cols-5 gap-4">
           {pipelineSteps.map((step, idx) => (
             <div
               key={idx}
-              className={`p-5 border flex flex-col justify-between space-y-4 ${
+              className={`min-w-0 rounded-[16px] p-4 border flex flex-col justify-between space-y-4 ${
                 idx === 3
                   ? "border-[var(--color-ink-primary)] bg-[var(--color-surface-dark)] text-white"
                   : "border-[var(--color-hairline)] bg-[var(--color-canvas-primary)] text-[var(--color-ink-primary)]"
               }`}
             >
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-1 items-center justify-between">
                   <span
                     className={`font-mono text-xs font-semibold ${
-                      idx === 3 ? "text-[var(--color-accent)]" : "text-[var(--color-accent)]"
+                      idx === 3 ? "text-[#FFD5CA]" : "text-[var(--color-accent)]"
                     }`}
                   >
                     STEP {step.num}
                   </span>
                   {idx === 3 && (
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 border border-[var(--color-accent)] text-[var(--color-accent)] font-medium">
+                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-full border border-[#FFD5CA] text-[#FFD5CA] font-medium">
                       DECISION MAKER
                     </span>
                   )}

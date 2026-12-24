@@ -48,9 +48,9 @@ export default async function AboutPage() {
   const profile = await getProfileSettings();
 
   return (
-    <div className="flex flex-col w-full bg-[#F5F2ED] text-[#1A1D20]">
+    <div className="editorial flex flex-col w-full bg-[var(--paper)] text-[var(--ink)]">
       {/* 1. WARM EDITORIAL HERO BANNER */}
-      <section className="relative w-full bg-[#F5F2ED] text-[#1A1D20] pt-20 md:pt-28 pb-16 md:pb-24 border-b border-[#C09F80]/30 overflow-hidden">
+      <section className="relative w-full bg-[var(--paper)] text-[var(--ink)] lead-space border-b border-[#C09F80]/30 overflow-hidden">
         {/* Warm atmospheric light wash */}
         <div className="hero-glow-warm pointer-events-none" />
         <div className="hero-glow-right pointer-events-none" />
@@ -77,10 +77,10 @@ export default async function AboutPage() {
       </section>
 
       {/* 2. MISSION & VISION */}
-      <section className="w-full py-20 md:py-28 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="p-8 md:p-10 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+            <div className="paper-panel p-8 md:p-10 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
               <div className="w-10 h-10 bg-[#FAF8F5] border border-[#D7CEC7] group-hover:border-[#76323F] shadow-[1px_1px_0px_0px_#C09F80] flex items-center justify-center text-[#76323F] transition-colors">
                 <Target className="w-5 h-5" />
               </div>
@@ -92,7 +92,7 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-8 md:p-10 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+            <div className="paper-panel p-8 md:p-10 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
               <div className="w-10 h-10 bg-[#FAF8F5] border border-[#D7CEC7] group-hover:border-[#76323F] shadow-[1px_1px_0px_0px_#C09F80] flex items-center justify-center text-[#76323F] transition-colors">
                 <Compass className="w-5 h-5" />
               </div>
@@ -108,7 +108,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 3. ENGINEERING VALUES */}
-      <section className="w-full py-20 md:py-28 bg-[#F5F2ED] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[#F5F2ED] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-16">
             <SectionHeader
@@ -119,7 +119,7 @@ export default async function AboutPage() {
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+              <div className="paper-panel p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Principle 01
                 </span>
@@ -131,7 +131,7 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+              <div className="paper-panel p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Principle 02
                 </span>
@@ -143,7 +143,7 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+              <div className="paper-panel p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Principle 03
                 </span>
@@ -155,7 +155,7 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7] shadow-[2px_2px_0px_0px_#D7CEC7] hover:border-[#76323F] hover:shadow-[2px_2px_0px_0px_#C09F80] transition-colors duration-200 group">
+              <div className="paper-panel p-6 md:p-8 space-y-4 bg-[#FAF8F5] border border-[#D7CEC7]  hover:border-[#76323F]  transition-colors duration-200 group">
                 <span className="font-mono text-xs font-bold text-[#76323F] uppercase tracking-wider block">
                   Principle 04
                 </span>
@@ -172,7 +172,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 4. LEADERSHIP & VERIFIED CREDENTIALS */}
-      <section className="w-full py-20 md:py-28 bg-[#FFFFFF] border-b border-[#C09F80]/30">
+      <section className="w-full section-space bg-[var(--panel)] border-b border-[#C09F80]/30">
         <SectionContainer>
           <div className="space-y-16">
             <SectionHeader
@@ -186,8 +186,8 @@ export default async function AboutPage() {
               {/* Founder Profile Card */}
               <div className="lg:col-span-5">
                 <div className="p-6 sm:p-8 space-y-6 bg-[#FAF8F5] border-t-2 border-t-[#76323F] border-x border-b border-[#D7CEC7] shadow-[6px_6px_0px_0px_#C09F80] group">
-                  <div className="p-1 border border-[#D7CEC7] bg-[#F5F2ED]">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#1A1D20]">
+                  <div className="paper-panel p-1 border border-[#D7CEC7] bg-[#F5F2ED]">
+                    <div className="picture-frame relative aspect-[4/5] overflow-hidden bg-[#1A1D20]">
                       <Image
                         src="/images/shivam-shukla.jpg"
                         alt="Shivam Shukla — Founder & AI Systems Architect at SHIVSASTRA"
@@ -253,7 +253,7 @@ export default async function AboutPage() {
                   </h3>
 
                   <div className="space-y-4">
-                    <div className="p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                    <div className="paper-panel p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60">
                       <div className="flex items-center justify-between">
                         <span className="font-display text-base font-normal text-[#1A1D20]">
                           AI/ML Intern
@@ -270,7 +270,7 @@ export default async function AboutPage() {
                       </p>
                     </div>
 
-                    <div className="p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                    <div className="paper-panel p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60">
                       <div className="flex items-center justify-between">
                         <span className="font-display text-base font-normal text-[#1A1D20]">
                           Software Engineer Intern
@@ -295,7 +295,7 @@ export default async function AboutPage() {
                     <span>Education &amp; Academic Honors</span>
                   </h3>
 
-                  <div className="p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60 shadow-[2px_2px_0px_0px_#D7CEC7]">
+                  <div className="paper-panel p-6 space-y-2 bg-[#FAF8F5] border border-[#C09F80]/60">
                     <div className="flex items-center justify-between">
                       <span className="font-display text-base font-normal text-[#1A1D20]">
                         B.Tech in Computer Science and Engineering
