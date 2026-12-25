@@ -1,3 +1,4 @@
+import { MovieView } from "./MovieView";
 import { Skills } from "./Skills";
 import PortfolioMotion from "./PortfolioMotion";
 import Link from "next/link";
@@ -106,6 +107,10 @@ export default async function HomePage() {
       <div className={s.wrap}>
         <div className={s.heading}>
           <h2>Selected <em>work</em></h2>
+          <MovieView scenes={showcase.flatMap(item=>{
+            const project=projects.find(p=>p.slug===item.slug);
+            return project ? [{...item,title:project.title}] : [];
+          })}/>
           <a href={profile.githubUrl || "https://github.com/shivam-shukla888"}>More on GitHub <ArrowUpRight/></a>
         </div>
         <div className={s.grid}>
@@ -113,7 +118,7 @@ export default async function HomePage() {
             const project=projects.find(p=>p.slug===item.slug);
             if (!project) return null;
             return <article key={item.slug} className={s.project}>
-              <Link href={item.demo || item.link} className={s.cover} aria-label={'Explore '+project.title}>
+              <Link href={item.slug==="yojna-setu" ? item.link : item.demo || item.link} className={s.cover} aria-label={'Explore '+project.title}>
                 <Image src={'/images/edition/'+item.slug+'.webp'} alt="" width={1024} height={630} loading="eager" unoptimized/>
               </Link>
               <div className={s.label}>{item.type}</div>

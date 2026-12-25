@@ -1,103 +1,70 @@
-import React from "react";
 import Link from "next/link";
-import { YojnaSetuHero } from "./YojnaSetuHero";
-import { YojnaSetuMetrics } from "./YojnaSetuMetrics";
-import { YojnaSetuEvidence } from "./YojnaSetuEvidence";
-import { YojnaSetuAuditComparison } from "./YojnaSetuAuditComparison";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, ArrowLeft, GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { YOJNA_SETU_DATA as data } from "@/data/projects/yojna-setu-data";
 import { YojnaSetuArchitectureDiagram } from "./YojnaSetuArchitectureDiagram";
-import { YojnaSetuDeterministicSection } from "./YojnaSetuDeterministicSection";
-import { YojnaSetuSecurityFindings } from "./YojnaSetuSecurityFindings";
-import { YojnaSetuTestingGrid } from "./YojnaSetuTestingGrid";
-import { YojnaSetuReleaseNotes } from "./YojnaSetuReleaseNotes";
-import { YojnaSetuSafeDemo } from "./YojnaSetuSafeDemo";
-import { SectionContainer } from "@/components/layout/SectionContainer";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { BackToTop } from "@/components/ui/BackToTop";
-import { YOJNA_SETU_DATA } from "@/data/projects/yojna-setu-data";
+import s from "./Setu.module.css";
 
 export function YojnaSetuCaseStudy() {
-  const data = YOJNA_SETU_DATA;
-
-  return (
-    <article className="editorial w-full lead-space selection:bg-[var(--color-accent)] selection:text-white">
-      <ScrollProgress />
-      <BackToTop />
-
-      <SectionContainer>
-        <div className="space-y-20 max-w-5xl mx-auto">
-          {/* 01. Hero Section */}
-          <YojnaSetuHero />
-
-          {/* 02. Verified Metrics Snapshot */}
-          <YojnaSetuMetrics />
-
-          {/* 03. Real Historical Product Evidence */}
-          <YojnaSetuEvidence />
-
-          {/* 04. V1 -> V2 Forensic Transformation */}
-          <YojnaSetuAuditComparison />
-
-          {/* 05. Decoupled System Architecture Schematic */}
-          <YojnaSetuArchitectureDiagram />
-
-          {/* 06. Core Design Philosophy: AI Understands. Rules Decide. */}
-          <YojnaSetuDeterministicSection />
-
-          {/* 07. Security Engineering & SSRF Controls */}
-          <YojnaSetuSecurityFindings />
-
-          {/* 08. Automated Testing Matrix */}
-          <YojnaSetuTestingGrid />
-
-          {/* 09. Transparent Release Conditions */}
-          <YojnaSetuReleaseNotes />
-
-          {/* 10. Portfolio-Safe Interactive Simulator */}
-          <YojnaSetuSafeDemo />
-
-          {/* 11. Engineering Takeaways & Navigation Footer */}
-          <footer className="pt-12 border-t border-[var(--color-hairline)] space-y-8">
-            <div className="p-6 sm:p-8 border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] space-y-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] font-semibold">
-                ARCHITECTURAL SUMMARY
-              </span>
-              <h3 className="font-display text-2xl text-[var(--color-ink-primary)]">
-                The Engineering Takeaway
-              </h3>
-              <p className="font-sans text-sm text-[var(--color-ink-secondary)] leading-relaxed">
-                The main takeaway from Yojna Setu is separating what AI is good at from what software rules must guarantee. The LLM handles messy, multilingual conversational input, while deterministic Java code and relational database queries evaluate welfare eligibility with complete predictability.
-              </p>
+  return <article className={s.page}>
+    <BackToTop/>
+    <div className={s.hero}>
+      <div className={s.wrap}>
+        <Link href="/projects" className={s.back}><ArrowLeft/> All projects</Link>
+        <div className={s.split}>
+          <div>
+            <small>Conversational AI ・ Case study</small>
+            <h1>Yojna <em>Setu</em></h1>
+            <p>A WhatsApp assistant that helps people discover welfare schemes in Hindi or English. AI reads the message. Java checks the rules.</p>
+            <div className={s.actions}>
+              <a href="#interactive-demo">Trace a message <ArrowDown/></a>
+              <a href="https://yojna-setu-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight/></a>
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
-              <Link
-                href="/projects"
-                className="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)] transition-colors inline-flex items-center gap-1.5"
-              >
-                <span>←</span>
-                <span>Back to Work Archive</span>
-              </Link>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={data.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-primary)] hover:text-[var(--color-accent)] transition-colors"
-                >
-                  GitHub Repository ↗
-                </a>
-                <Link
-                  href="/contact?subject=Discussion%3A%20Yojna%20Setu%20Architecture"
-                  className="font-mono text-xs uppercase tracking-wider px-4 py-2 border border-[var(--color-ink-primary)] bg-[var(--color-ink-primary)] text-white hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors"
-                >
-                  Discuss This Architecture →
-                </Link>
-              </div>
-            </div>
-          </footer>
+          </div>
+          <div className={s.glass}>
+            <small>Voice note ・ Sample transcript</small>
+            <svg viewBox="0 0 480 122" width="100%" aria-hidden="true">
+              {Array.from({length:31},(_,i)=><path key={i} fill="none" stroke="currentColor" strokeWidth=".85" opacity=".52"
+                d={`M0 61 C108 ${61+i},112 ${-65+i*7},220 61 S340 ${210-i*9},480 61`}/>)}
+            </svg>
+            <blockquote lang="hi-Latn">“Main 34 saal ki mahila hoon, UP se. Main kisan hoon…”</blockquote>
+            <div className={s.fields}>{["34 years","Uttar Pradesh","Farmer"].map(v=><span key={v}>{v}</span>)}</div>
+          </div>
         </div>
-      </SectionContainer>
-    </article>
-  );
+        <dl className={s.stats}>
+          {[["82 schemes","63 central · 11 state · 8 philanthropic"],["Text & voice","Groq · Whisper Turbo"],["Rule engine","Java 21 · Spring Boot"],["Data layer","PostgreSQL 17 · Flyway"]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+    <YojnaSetuArchitectureDiagram/>
+    <section id="product-evidence" className={s.wrap}>
+      <small>02 / Product evidence</small>
+      <h2>Inside the <em>conversation.</em></h2>
+      <p>Two WhatsApp captures from the original prototype. Open either image to read the full exchange.</p>
+      <div className={s.proof}>{data.evidenceAssets.map((asset,i)=>
+        <a href={asset.src} key={asset.id} target="_blank" rel="noopener noreferrer">
+          <Image src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} unoptimized/>
+          <div><small>0{i+1} <ArrowUpRight/></small><h3>{i?"Follow-up questions":"A missing detail"}</h3>
+          <p>{i?"The user asks about documents and deadlines without repeating their profile.":"A student gives several details in one message. The assistant asks a single follow-up before suggesting schemes."}</p></div>
+        </a>)}</div>
+    </section>
+    <section className={s.wrap} id="engineering">
+      <small>03 / Engineering decisions</small>
+      <h2>From prototype to <em>V2.</em></h2>
+      <p>The first matcher treated “MALE” as a substring of “FEMALE”. Switching to exact enum comparisons fixed a bug that could change a person’s results.</p>
+      <div className={s.notes}>
+        <details open><summary>Architecture &amp; security changes</summary>
+          {data.forensicAudit.map(item=><div key={item.id}><b>{item.category}</b><p>{item.legacyV1}</p><p>{item.hardenedV2}</p></div>)}
+        </details>
+        <details><summary>Test coverage · 42 recorded tests</summary>
+          {data.testCategories.map(t=><div key={t.name}><b>{t.name}</b><p>{t.count} tests</p><p>{t.description}</p></div>)}
+        </details>
+        <details><summary>Deployment limits</summary>
+          {data.releaseConditions.documentedConditions.map(t=><div key={t.area}><b>{t.area}</b><small>{t.status}</small><p>{t.description}</p></div>)}
+        </details>
+      </div>
+      <div className={s.actions}><Link href="/#contact">Discuss the architecture <ArrowUpRight/></Link><a href={data.githubUrl}><GithubLogo/> GitHub</a></div>
+    </section>
+  </article>;
 }

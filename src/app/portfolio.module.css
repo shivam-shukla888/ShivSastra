@@ -29,7 +29,7 @@
 .photo img{object-fit:contain;object-position:center top;transform:translateY(5.5%) scale(1.02);transform-origin:center top;filter:grayscale(1) contrast(1.05)}
 .work,.studio{background:#faf8f5;border-block:1px solid var(--rule);padding:clamp(48px,5vw,84px) 0}
 .heading,.end,.studio h3{justify-content:space-between;gap:15px}
-.heading{margin-bottom:34px;align-items:baseline}
+.heading{margin-bottom:34px;align-items:center;flex-wrap:wrap}
 .page h2{font-size:clamp(42px,4.3vw,66px)}
 .page h3,.page h3 a{font-size:clamp(27px,2.3vw,36px);font-weight:500}
 .heading a,.background a,.links a{color:var(--accent);padding:9px 0}
@@ -74,7 +74,7 @@
 .social a{font-size:13px;gap:6px}
 .page .primary,.page .outline{font-size:14px;gap:9px;padding:0 17px}
 .heading{flex-wrap:wrap;gap:4px;margin-bottom:21px}
-.heading a{font-size:13px}
+.heading h2{width:100%}.heading a{font-size:13px}
 .grid,.background{grid-template-columns:1fr;gap:36px}
 .page h2{font-size:39px}
 .page h3,.page h3 a{font-size:30px}
@@ -139,7 +139,7 @@
  .tiles span{width:16%}
 }
 @keyframes arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cascade{from{transform:translateY(32px)}to{transform:translateY(0)}}
+@keyframes cascade{from{transform:translateY(14px)}to{transform:translateY(0)}}
 @keyframes drift{to{translate:0 -8px}}
 @keyframes ripple{to{transform:translate(-2%,3%) scale(1.06)}}
 @media(prefers-reduced-motion:no-preference){
@@ -153,13 +153,13 @@
  .tiles span:nth-child(3){animation-delay:-2.3s}
  .waterfall{animation:ripple 12s ease-in-out infinite alternate}
  @supports(animation-timeline:view()){
-  .project,.tools>div,.background article,.end>div{animation:cascade linear both;animation-timeline:view();animation-range:entry 0% entry 26%}
+  .project,.tools>div,.background article,.end>div{animation:cascade ease-out both;animation-timeline:view();animation-range:entry 0% entry 48%}
   .tools>div:nth-child(even){animation-range:entry 0% entry 45%}
  }
 }
 
 /* A stepped gallery with a translucent paper edge, enamel labels and raised prints. */
-.page .work{scroll-margin-top:84px;background:radial-gradient(ellipse at 18% 46%,#e8ccc66e,transparent 45%),radial-gradient(ellipse at 83% 70%,#ecd4c173,transparent 43%),#faf6f0}
+.page .work{scroll-margin-top:10px;background:radial-gradient(ellipse at 18% 46%,#e8ccc66e,transparent 45%),radial-gradient(ellipse at 83% 70%,#ecd4c173,transparent 43%),#faf6f0}
 .work .grid{align-items:start;gap:clamp(16px,2vw,28px);counter-reset:piece}
 .work .project{min-width:0;position:relative;isolation:isolate;counter-increment:piece;padding:10px 10px 18px;border:1px solid #fffe;border-radius:30px;background:linear-gradient(140deg,#fffc,#fff7);box-shadow:0 20px 46px -22px #62313a42,0 0 0 1px #68302b10,inset 0 1px 3px #fff}
 .work .cover{position:relative;perspective:850px;border-radius:21px;aspect-ratio:1.36}
@@ -175,7 +175,7 @@
 .work .project small{overflow-wrap:anywhere;line-height:1.6}
 @media(min-width:1001px){.work .project:nth-child(2){margin-top:clamp(64px,6vw,100px)}.work .project:nth-child(3){margin-top:clamp(128px,12vw,200px)}}
 @media(min-width:761px) and (max-width:1000px){.work .project:nth-child(2){margin-top:50px}.work .project:nth-child(3){margin-top:100px}.work .project h3 a{font-size:24px}}
-@media(max-width:760px){.work .grid{gap:32px;max-width:480px;margin:auto}.page .work{scroll-margin-top:70px}.work .project{width:97%}.work .project:nth-child(even){justify-self:end}.work .heading{flex-wrap:wrap;gap:6px}}
+@media(max-width:760px){.work .grid{gap:32px;max-width:480px;margin:auto}.page .work{scroll-margin-top:10px}.work .project{width:97%}.work .project:nth-child(even){justify-self:end}.work .heading{flex-wrap:wrap;gap:6px}}
 @media(prefers-reduced-motion:no-preference){
 .work .cover img{transition:transform .55s cubic-bezier(.2,.75,.3,1)}
 .work .project .cover:is(:hover,:focus-visible) img{transform:translateY(4%) translateZ(50px)}
@@ -215,11 +215,7 @@
  81% {transform:translateY(-3%) rotateX(4deg) rotateZ(var(--tilt))}
  100% {transform:rotateZ(var(--tilt))}
 }
-@keyframes landing {
- 0% {opacity:.1;transform:perspective(900px) translateY(-35px) rotateX(6deg)}
- 68% {opacity:1;transform:perspective(900px) translateY(3px) rotateX(-1deg)}
- 100% {transform:none}
-}
+
 @keyframes firstLight {from{translate:-55% 0}to{translate:0 0}}
 @media(prefers-reduced-motion:no-preference){
  .intro h1{animation:inkReveal .68s cubic-bezier(.2,.78,.25,1) .06s backwards}
@@ -228,19 +224,15 @@
  .photo{animation-delay:.22s}
  .orbit{animation-delay:.08s;transform:rotate(calc(var(--scroll)*9deg + var(--mx)*2deg))}
  .disk{overflow:hidden;transform:translate(calc(var(--mx)*-5px),calc(var(--my)*-4px))}
- .disk:after,.tiles span:after,.photo:after{content:"";position:absolute;inset:-65%;pointer-events:none;background:linear-gradient(118deg,transparent 34%,#ffdfc93b 48%,transparent 59%);transform:translateX(calc(var(--mx)*26% + var(--scroll)*14%));animation:firstLight 1.6s ease-out .22s backwards}
+ .disk:after,.tiles span:after,.photo:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(118deg,transparent 34%,#ffdfc93b 48%,transparent 59%);transform:translateX(calc(var(--mx)*26% + var(--scroll)*14%));animation:firstLight 1.6s ease-out .22s backwards}
  .photo:after{opacity:.35;mix-blend-mode:screen}
  .tiles{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:translateY(calc(var(--scroll)*-15px)) rotateX(calc(var(--my)*-8deg)) rotateY(calc(var(--mx)*10deg))}
- .tiles span{--delay:.44s;overflow:hidden;animation:settle .72s ease-out var(--delay) backwards,drift 3.8s ease-in-out calc(var(--delay) + .72s) infinite alternate;transform:translate(var(--pull-x,0px),var(--pull-y,0px)) rotateZ(var(--tilt));transition:transform .33s ease-out}
+ .tiles span{--delay:.44s;overflow:hidden;animation:settle .72s ease-out var(--delay) backwards,drift 3.8s ease-in-out calc(var(--delay) + .72s) infinite alternate;transform:translate(var(--pull-x,0px),var(--pull-y,0px)) rotateZ(var(--tilt));transition:transform .22s ease-out}
  .tiles span:nth-child(2){--delay:.58s}
  .tiles span:nth-child(3){--delay:.72s}
  .tiles span:after{background:linear-gradient(113deg,transparent 42%,#fff8 50%,transparent 57%);transform:translateX(calc(var(--mx)*40% + 12%))}
- .disk,.orbit,.tiles,.disk:after,.photo:after,.tiles span:after{transition:transform .55s cubic-bezier(.22,.72,.31,1)}
  .art[data-paused] .tiles span,.waterfall[data-paused]{animation-play-state:paused}
- .work .project{animation:none}
- .work .project[data-landed]{animation:landing .68s ease-out var(--fall,0ms) backwards}
- .work .project:nth-child(2){--fall:95ms}
- .work .project:nth-child(3){--fall:190ms}
+
  .work .cover{transition:box-shadow .4s,translate .4s}
  .work .cover:is(:hover,:focus-visible){translate:0 -4px;box-shadow:0 16px 25px -12px #4a1b3944}
  .actions a svg{transition:transform .24s}
@@ -248,9 +240,8 @@
  .outline:hover svg{transform:translate(2px,-2px)}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
- .work .project[data-landed]{animation-delay:0ms}
  .tiles span{animation-iteration-count:1,2}
- .waterfall{animation-iteration-count:1}
+ .waterfall{animation-iteration-count:2}
 }
 @media(prefers-reduced-motion:reduce){
  .page .cover:hover img,.page .cover:focus-visible img,.social a:hover svg{transform:none}

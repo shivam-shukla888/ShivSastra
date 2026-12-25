@@ -1,142 +1,53 @@
-import React from "react";
+"use client";
+import { useState } from "react";
+import { WhatsappLogo, Waveform, BracketsCurly, Database, ListChecks, ArrowRight } from "@phosphor-icons/react";
+import { YOJNA_SETU_DATA } from "@/data/projects/yojna-setu-data";
+import s from "./Setu.module.css";
 
+const stages = [
+  [WhatsappLogo, "Intake", "Twilio", "The webhook checks the provider signature and filters duplicate events before processing a WhatsApp message."],
+  [Waveform, "Language", "Groq AI", "Voice notes go through Whisper for transcription. Text skips that step. The language model identifies profile details in the message."],
+  [BracketsCurly, "Profile", "Spring Boot", "The conversation keeps track of known fields and can ask for missing details. Only values stated in this sample appear below."],
+  [Database, "Rules", "Java + PostgreSQL", "Java loads active schemes from PostgreSQL and evaluates each profile against typed criteria. Try one illustrative age rule below."],
+  [ListChecks, "Reply", "Shortlist", "The assistant returns possible schemes for review. A match is a starting point for someone to check official requirements."]
+] as const;
+const samples = YOJNA_SETU_DATA.demoScenarios;
 export function YojnaSetuArchitectureDiagram() {
-  const pipelineSteps = [
-    {
-      num: "01",
-      title: "User Ingress",
-      channel: "WhatsApp & Browser Demo",
-      description: "Users send conversational messages in Hindi, Hinglish, or English, or spoken voice notes.",
-      detail: "Inbound requests enter through the Twilio webhook adapter or the local portfolio demo adapter.",
-    },
-    {
-      num: "02",
-      title: "Webhook Security",
-      channel: "Spring Security Layer",
-      description: "Checks webhook signatures, verifies idempotency, and filters external media downloads.",
-      detail: "Rejects forged payloads and validates media URLs before anything is processed.",
-    },
-    {
-      num: "03",
-      title: "AI Profile Extraction",
-      channel: "Groq Cloud (LLM + Whisper)",
-      description: "Parses conversational text and voice into structured profile fields (age, state, income, caste).",
-      detail: "Bounded role: The AI only extracts demographic parameters. It has zero authority over scheme eligibility.",
-    },
-    {
-      num: "04",
-      title: "Java Eligibility Rules",
-      channel: "Deterministic Engine",
-      description: "Evaluates exact statutory rules: age limits, income ceilings, caste, and state residency criteria.",
-      detail: "The sole authority for qualification decisions. Replaces probabilistic text matching with deterministic relational rules.",
-    },
-    {
-      num: "05",
-      title: "PostgreSQL Database",
-      channel: "Supabase (yojna_setu Schema)",
-      description: "Stores 82 normalized schemes, criteria tables, conversation state, and webhook deduplication records.",
-      detail: "Indexed relational queries evaluate criteria directly against structured B-Tree indices.",
-    },
-  ];
-
-  return (
-    <section className="space-y-8" aria-labelledby="architecture-heading">
-      <div className="space-y-3 pb-6 border-b border-[var(--color-hairline)]">
-        <span
-          id="architecture-heading"
-          className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] font-semibold"
-        >
-          04 — SYSTEM ARCHITECTURE
-        </span>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-[var(--color-ink-primary)] tracking-tight">
-          How the System Works
-        </h2>
-        <p className="font-sans text-base text-[var(--color-ink-secondary)] leading-relaxed max-w-3xl">
-          The main design principle is simple: <strong>AI extracts information. Java rules decide eligibility.</strong> The language model handles informal, multilingual chat, while the deterministic Java backend enforces statutory rules.
-        </p>
+  const [index,select] = useState(0);
+  const [step, go] = useState(0);
+  const [age, setAge] = useState(60);
+  const sample = samples[index];
+  const {demographics:d} = sample;
+  const [Icon,title,tech,description] = stages[step];
+  return <section className={s.system} id="interactive-demo">
+    <div className={s.wrap}>
+      <small>01 / System architecture</small>
+      <h2 id="architecture-heading">Trace a <em>message.</em></h2>
+      <p>Choose a sample profile and follow the data through five stages. This simulation runs locally using example results.</p>
+      <div className={s.profiles} role="group" aria-label="Sample profile">
+        {["Farmer","Student","Senior citizen"].map((label,i)=><button key={label} aria-pressed={index===i} onClick={()=>select(i)}>{label}</button>)}
       </div>
-
-      {/* Visual Pipeline Sequence */}
-      <div className="border border-[var(--color-hairline)] bg-[var(--color-canvas-secondary)] rounded-[22px] p-4 sm:p-6 space-y-6">
-        {/* Step-by-Step Flow */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-[1360px]:grid-cols-5 gap-4">
-          {pipelineSteps.map((step, idx) => (
-            <div
-              key={idx}
-              className={`min-w-0 rounded-[16px] p-4 border flex flex-col justify-between space-y-4 ${
-                idx === 3
-                  ? "border-[var(--color-ink-primary)] bg-[var(--color-surface-dark)] text-white"
-                  : "border-[var(--color-hairline)] bg-[var(--color-canvas-primary)] text-[var(--color-ink-primary)]"
-              }`}
-            >
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-1 items-center justify-between">
-                  <span
-                    className={`font-mono text-xs font-semibold ${
-                      idx === 3 ? "text-[#FFD5CA]" : "text-[var(--color-accent)]"
-                    }`}
-                  >
-                    STEP {step.num}
-                  </span>
-                  {idx === 3 && (
-                    <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-full border border-[#FFD5CA] text-[#FFD5CA] font-medium">
-                      DECISION MAKER
-                    </span>
-                  )}
-                </div>
-                <h3
-                  className={`font-display text-lg font-normal ${
-                    idx === 3 ? "text-white" : "text-[var(--color-ink-primary)]"
-                  }`}
-                >
-                  {step.title}
-                </h3>
-                <span
-                  className={`block font-mono text-[10px] uppercase tracking-wider ${
-                    idx === 3 ? "text-neutral-400" : "text-[var(--color-ink-secondary)]"
-                  }`}
-                >
-                  {step.channel}
-                </span>
-                <p
-                  className={`font-sans text-xs leading-relaxed ${
-                    idx === 3 ? "text-neutral-300" : "text-[var(--color-ink-secondary)]"
-                  }`}
-                >
-                  {step.description}
-                </p>
-              </div>
-
-              <div
-                className={`pt-3 border-t text-[11px] font-sans ${
-                  idx === 3
-                    ? "border-[var(--color-dark-hairline)] text-neutral-400"
-                    : "border-[var(--color-hairline)] text-[var(--color-ink-secondary)]"
-                }`}
-              >
-                {step.detail}
-              </div>
-            </div>
-          ))}
+      <div className={s.path} role="group" aria-label="Architecture stage">
+        {stages.map(([Symbol,name,stack],i)=><button key={name} aria-label={name} aria-pressed={step===i} onClick={()=>go(i)}>
+          <Symbol size={29} weight="duotone" aria-hidden/><strong>{name}</strong><span>{stack}</span>
+        </button>)}
+      </div>
+      <div className={s.panel}>
+        <div><small><Icon size={20}/> 0{step+1} / {tech}</small><h3>{title}</h3><p>{description}</p>
+          <button onClick={()=>go((step+1)%stages.length)}>{step===4?"Start again":"Next stage"} <ArrowRight/></button>
         </div>
-
-        {/* Linear Flow Summary */}
-        <div className="p-4 border border-[var(--color-hairline)] bg-[var(--color-canvas-primary)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-          <div className="flex flex-wrap items-center gap-2 text-[var(--color-ink-primary)]">
-            <span className="font-semibold">Pipeline Flow:</span>
-            <span>Natural-language intake</span>
-            <span className="text-[var(--color-accent)]">→</span>
-            <span>Structured criteria</span>
-            <span className="text-[var(--color-accent)]">→</span>
-            <span className="font-semibold text-[var(--color-accent)]">Deterministic Java rules</span>
-            <span className="text-[var(--color-accent)]">→</span>
-            <span>PostgreSQL</span>
-          </div>
-          <span className="text-[var(--color-ink-secondary)]">
-            B-Tree Indexed Rules Evaluation
-          </span>
+        <div className={s.output} key={sample.id+step}>
+          {step===0 && <><small>Incoming message</small><blockquote>{sample.samplePrompt}</blockquote></>}
+          {step===1 && <><small>Extracted values</small><blockquote>{index===0?"“UP” → Uttar Pradesh":index===1?"“1.8 Lakh” → ₹1,80,000":"“68 saal” → 68 years"}</blockquote><p>{sample.samplePrompt}</p></>}
+          {step===2 && <><small>Profile preview</small><pre>{JSON.stringify({age:d.age,state:d.state,...(index===2?{bpl:true}:{occupation:d.occupation,annual_income:sample.extractedSlots.annual_income})},null,2)}</pre></>}
+          {step===3 && <><label htmlFor="minimum-age">Example minimum age · {age}</label>
+            <input type="range" id="minimum-age" min="18" max="80" value={age} onChange={e=>setAge(+e.target.value)}/>
+            <p>Profile age · {d.age}</p><strong role="status">{d.age>=age?"Passes":"Fails"} this age check</strong>
+            <p>This isolated test leaves the sample shortlist unchanged.</p></>}
+          {step===4 && <><small>Example schemes</small>{sample.matchedSchemes.map(m=><details key={m.name}><summary>{m.name}</summary><p>Sample documents · {m.documentsRequired.join(", ")}</p></details>)}</>}
         </div>
       </div>
-    </section>
-  );
+      <span role="status" className="sr-only">{sample.title}, stage {step+1}, {title}</span>
+    </div>
+  </section>;
 }

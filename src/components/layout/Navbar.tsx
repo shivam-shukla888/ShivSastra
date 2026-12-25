@@ -60,8 +60,8 @@ export function Navbar() {
         {open?<X size={24}/>:<List size={24}/>}
       </button>
       <nav aria-label="Main" id="main-navigation" className={open?styles.expanded:undefined}>
-        {links.map(([name,url])=><a key={url} href={url} onClick={close}
-          aria-current={pathname===url || pathname.startsWith(url+"/")?"page":undefined}>{name}</a>)}
+        {links.map(([name,url])=>url.endsWith(".pdf") ? <a key={url} href={url} onClick={close}>{name}</a> : <Link key={url} href={url} onClick={close}
+          aria-current={pathname===url || pathname.startsWith(url+"/")?"page":undefined}>{name}</Link>)}
       <div className={styles.studio} onBlur={e=>{
         if(!e.currentTarget.contains(e.relatedTarget))setStudio(false);
       }}>

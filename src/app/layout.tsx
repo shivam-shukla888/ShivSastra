@@ -1,3 +1,4 @@
+import WheelMotion from "./WheelMotion";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
@@ -79,7 +80,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en" data-scroll-behavior="smooth"
       className="antialiased"
     >
       <body className="min-h-screen flex flex-col bg-[var(--color-canvas-primary)] text-[var(--color-ink-primary)] font-body">
@@ -91,6 +92,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
+          <WheelMotion />
           <Navbar />
           <main id="main-content" tabIndex={-1} className="flex-1 w-full focus:outline-none">
             {children}
